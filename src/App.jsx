@@ -1,7 +1,5 @@
-import Box from "@mui/material/Box";
+import SignIn from "./pages/SignIn/SignIn";
 
-function App() {
-  return <Box></Box>;
+export default function App() {
+  return <SignIn />;
 }
-
-export default App;
