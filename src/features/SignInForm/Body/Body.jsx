@@ -1,4 +1,5 @@
 import { useState } from "react";
+import AuthFontSize from "../../../constant/AuthFontSize/AuthFontSize";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
@@ -84,9 +85,15 @@ export default function Body() {
           flexDirection: "column",
           gap: "8px",
         }}>
-        <Box sx={{ display: "flex", gap: "4px" }}>
-          <Typography>Email</Typography>
-          <Typography color="error">*</Typography>
+        <Box
+          sx={{
+            display: "flex",
+            gap: "4px",
+          }}>
+          <Typography sx={{ fontSize: AuthFontSize }}>Email</Typography>
+          <Typography color="error" sx={{ fontSize: AuthFontSize }}>
+            *
+          </Typography>
         </Box>
         <TextField
           placeholder="example@gmail.com"
@@ -137,8 +144,10 @@ export default function Body() {
           gap: "8px",
         }}>
         <Box sx={{ display: "flex", gap: "4px" }}>
-          <Typography>Mật khẩu</Typography>
-          <Typography color="error">*</Typography>
+          <Typography sx={{ fontSize: AuthFontSize }}>Mật khẩu</Typography>
+          <Typography color="error" sx={{ fontSize: AuthFontSize }}>
+            *
+          </Typography>
         </Box>
         <TextField
           placeholder="Nhập mật khẩu"
@@ -234,7 +243,7 @@ export default function Body() {
         />
         <Typography
           sx={{
-            fontSize: { xs: "13px", sm: "15px" },
+            fontSize: AuthFontSize,
             color: "#1871D0",
             cursor: "pointer",
             "&:hover": {
