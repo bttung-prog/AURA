@@ -15,7 +15,7 @@ export default function SignUpForm() {
         justifyContent: "flex-start",
         color: "black",
         px: { xs: "16px", sm: "32px" },
-        py: "8px",
+        py: "16px",
         gap: "8px",
       }}>
       <Header />
