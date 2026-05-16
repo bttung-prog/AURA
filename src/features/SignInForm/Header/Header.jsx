@@ -1,5 +1,6 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import AuthFontSize from "../../../constant/AuthFontSize/AuthFontSize";
 
 export default function Header() {
   return (
@@ -19,10 +20,7 @@ export default function Header() {
         }}>
         Đăng Nhập
       </Typography>
-      <Typography
-        sx={{
-          fontSize: { xs: "13px", sm: "15px" },
-        }}>
+      <Typography sx={{ fontSize: AuthFontSize }}>
         Quản lý sức khỏe võng mạc của bạn
       </Typography>
     </Box>
