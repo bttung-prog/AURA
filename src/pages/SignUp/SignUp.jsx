@@ -4,7 +4,7 @@ import AuthLayout from "../../constant/AuthLayout/AuthLayout";
 
 export default function SignUp() {
   return (
-    <Box sx={{ ...AuthLayout }}>
+    <Box sx={{ ...AuthLayout, py: "24px" }}>
       <SignUpForm />
     </Box>
   );
