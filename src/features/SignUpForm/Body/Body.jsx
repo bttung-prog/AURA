@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import AuthFontSize from "../../../constant/AuthFontSize/AuthFontSize";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -8,6 +8,12 @@ import Button from "@mui/material/Button";
 import IconButton from "@mui/material/IconButton";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+
+const ROLE = {
+  user: "👤 Người dùng",
+  doctor: "⚕️ Bác sĩ",
+  clinic: "🏥 Phòng khám",
+};
 
 export default function Body() {
   const [userName, setUserName] = useState("");
@@ -19,19 +25,39 @@ export default function Body() {
   const [confirmPassword, setConfirmPassword] = useState("");
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [showPassword, setShowPassword] = useState(false);
+  const [role, setRole] = useState("user");
+  const [showRole, setShowRole] = useState(false);
+  const [doctorCode, setDoctorCode] = useState("");
+  const [doctorCodeError, setDoctorCodeError] = useState("");
+  const [clinicCode, setClinicCode] = useState("");
+  const [clinicCodeError, setClinicCodeError] = useState("");
+
+  useEffect(() => {
+    const handleClickRoleOutside = (event) => {
+      if (!event.target.closest(".role-selection")) {
+        setShowRole(false);
+      }
+    };
+    document.addEventListener("mousedown", handleClickRoleOutside);
+    document.addEventListener("touchstart", handleClickRoleOutside);
+
+    return () => {
+      document.removeEventListener("mousedown", handleClickRoleOutside);
+      document.removeEventListener("touchstart", handleClickRoleOutside);
+    };
+  }, []);
 
   const isValidEmail = (email) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
   };
 
   const handleUserNameChange = (event) => {
-    setUserName(event.target.value);
-    handleUserNameError(event);
+    const value = event.target.value;
+    setUserName(value);
+    handleUserNameError(value);
   };
 
-  const handleUserNameError = (event) => {
-    const value = event.target.value;
-
+  const handleUserNameError = (value) => {
     if (!value) {
       setUserNameError("Vui lòng nhập họ và tên");
       return;
@@ -41,13 +67,12 @@ export default function Body() {
   };
 
   const handleEmailChange = (event) => {
-    setEmail(event.target.value);
-    handleEmailError(event);
+    const value = event.target.value;
+    setEmail(value);
+    handleEmailError(value);
   };
 
-  const handleEmailError = (event) => {
-    const value = event.target.value;
-
+  const handleEmailError = (value) => {
     if (!value) {
       setEmailError("Vui lòng nhập email");
       return;
@@ -62,13 +87,12 @@ export default function Body() {
   };
 
   const handlePasswordChange = (event) => {
-    setPassword(event.target.value);
-    handlePasswordError(event);
+    const value = event.target.value;
+    setPassword(value);
+    handlePasswordError(value);
   };
 
-  const handlePasswordError = (event) => {
-    const value = event.target.value;
-
+  const handlePasswordError = (value) => {
     if (!value) {
       setPasswordError("Vui lòng nhập mật khẩu");
       return;
@@ -83,13 +107,12 @@ export default function Body() {
   };
 
   const handleConfirmPasswordChange = (event) => {
-    setConfirmPassword(event.target.value);
-    handleConfirmPasswordError(event);
+    const value = event.target.value;
+    setConfirmPassword(value);
+    handleConfirmPasswordError(value, password);
   };
 
-  const handleConfirmPasswordError = (event) => {
-    const value = event.target.value;
-
+  const handleConfirmPasswordError = (value, password) => {
     if (!value) {
       setConfirmPasswordError("Vui lòng nhập lại mật khẩu");
       return;
@@ -103,8 +126,52 @@ export default function Body() {
     setConfirmPasswordError("");
   };
 
+  useEffect(() => {
+    if (confirmPassword) {
+      handleConfirmPasswordError(confirmPassword, password);
+    }
+  }, [password, confirmPassword]);
+
   const handleShowPassword = () => {
     setShowPassword(!showPassword);
+  };
+
+  const handleSetRole = (role) => {
+    setRole(role);
+  };
+
+  const handleShowRole = () => {
+    setShowRole(!showRole);
+  };
+
+  const handleDoctorCodeChange = (event) => {
+    const value = event.target.value;
+    setDoctorCode(value);
+    handleDoctorCodeError(value);
+  };
+
+  const handleDoctorCodeError = (value) => {
+    if (!value) {
+      setDoctorCodeError("Vui lòng nhập mã chứng chỉ hành nghề");
+      return;
+    }
+
+    setDoctorCodeError("");
+  };
+
+  const handleClinicCodeChange = (event) => {
+    const value = event.target.value;
+    setClinicCode(value);
+    handleClinicCodeError(value);
+  };
+
+  const handleClinicCodeError = (value) => {
+    if (!value) {
+      setClinicCodeError("Vui lòng nhập mã giấy phép kinh doanh");
+      return;
+    }
+
+    setClinicCodeError("");
   };
 
   const isDisabled =
@@ -115,7 +182,9 @@ export default function Body() {
     !userName ||
     !email ||
     !password ||
-    !confirmPassword;
+    !confirmPassword ||
+    (role === "doctor" && !doctorCode) ||
+    (role === "clinic" && !clinicCode);
 
   return (
     <Box
@@ -146,7 +215,7 @@ export default function Body() {
           onChange={handleUserNameChange}
           sx={{
             "& .MuiOutlinedInput-root": {
-              height: "52px",
+              height: "48px",
               borderRadius: "12px",
 
               "& fieldset": {
@@ -176,7 +245,7 @@ export default function Body() {
           }}
         />
         <Box>
-          <Typography color="red" sx={{ fontSize: "12px" }}>
+          <Typography color="error" sx={{ fontSize: "12px" }}>
             {userNameError}
           </Typography>
         </Box>
@@ -204,7 +273,7 @@ export default function Body() {
           onChange={handleEmailChange}
           sx={{
             "& .MuiOutlinedInput-root": {
-              height: "52px",
+              height: "48px",
               borderRadius: "12px",
 
               "& fieldset": {
@@ -234,7 +303,7 @@ export default function Body() {
           }}
         />
         <Box>
-          <Typography color="red" sx={{ fontSize: "12px" }}>
+          <Typography color="error" sx={{ fontSize: "12px" }}>
             {emailError}
           </Typography>
         </Box>
@@ -290,7 +359,7 @@ export default function Body() {
             }}
             sx={{
               "& .MuiOutlinedInput-root": {
-                height: "52px",
+                height: "48px",
                 borderRadius: "12px",
 
                 "& fieldset": {
@@ -320,7 +389,7 @@ export default function Body() {
             }}
           />
           <Box>
-            <Typography color="red" sx={{ fontSize: "12px" }}>
+            <Typography color="error" sx={{ fontSize: "12px" }}>
               {passwordError}
             </Typography>
           </Box>
@@ -345,6 +414,7 @@ export default function Body() {
             </Typography>
           </Box>
           <TextField
+            type={showPassword ? "text" : "password"}
             placeholder="Nhập lại mật khẩu"
             value={confirmPassword}
             onChange={handleConfirmPasswordChange}
@@ -371,7 +441,7 @@ export default function Body() {
             }}
             sx={{
               "& .MuiOutlinedInput-root": {
-                height: "52px",
+                height: "48px",
                 borderRadius: "12px",
 
                 "& fieldset": {
@@ -401,12 +471,261 @@ export default function Body() {
             }}
           />
           <Box>
-            <Typography color="red" sx={{ fontSize: "12px" }}>
+            <Typography color="error" sx={{ fontSize: "12px" }}>
               {confirmPasswordError}
             </Typography>
           </Box>
         </Box>
       </Box>
+      <Box
+        className="role-selection"
+        sx={{
+          display: "flex",
+          flexDirection: "column",
+          gap: "4px",
+          mb: "12px",
+          position: "relative",
+        }}>
+        <Box
+          sx={{
+            display: "flex",
+            gap: "4px",
+          }}>
+          <Typography sx={{ fontSize: AuthFontSize }}>Vai trò</Typography>
+          <Typography color="error" sx={{ fontSize: AuthFontSize }}>
+            *
+          </Typography>
+        </Box>
+        <Box onClick={handleShowRole}>
+          <Button
+            variant="contained"
+            sx={{
+              width: "100%",
+              borderRadius: "12px",
+              color: "black",
+              backgroundColor: "white",
+              fontSize: "16px",
+              fontWeight: "bold",
+              "&:hover": {
+                transform: "translateY(-2px)",
+                boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
+              },
+              transition: "transform 0.3s, box-shadow 0.3s",
+            }}>
+            {ROLE[role]}
+          </Button>
+        </Box>
+        {showRole && (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              position: "absolute",
+              bottom: "65%",
+              left: 0,
+              right: 0,
+              backgroundColor: "white",
+              borderRadius: "12px",
+              boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
+              zIndex: "999",
+              gap: "8px",
+            }}>
+            <Button
+              variant="contained"
+              onClick={() => {
+                handleSetRole("user");
+                handleShowRole();
+              }}
+              sx={{
+                width: "100%",
+                color: "black",
+                background:
+                  role === "user"
+                    ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                    : "white",
+                fontSize: "16px",
+                fontWeight: "bold",
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
+                },
+                transition: "transform 0.3s, box-shadow 0.3s",
+              }}>
+              👤 Người dùng
+            </Button>
+            <Button
+              variant="contained"
+              onClick={() => {
+                handleSetRole("doctor");
+                handleShowRole();
+              }}
+              sx={{
+                width: "100%",
+                color: "black",
+                background:
+                  role === "doctor"
+                    ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                    : "white",
+                fontSize: "16px",
+                fontWeight: "bold",
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
+                },
+                transition: "transform 0.3s, box-shadow 0.3s",
+              }}>
+              ⚕️ Bác sĩ
+            </Button>
+            <Button
+              variant="contained"
+              onClick={() => {
+                handleSetRole("clinic");
+                handleShowRole();
+              }}
+              sx={{
+                width: "100%",
+                color: "black",
+                background:
+                  role === "clinic"
+                    ? "linear-gradient(135deg, #667eea 0%, #764ba2 100%)"
+                    : "white",
+                fontSize: "16px",
+                fontWeight: "bold",
+                "&:hover": {
+                  transform: "translateY(-2px)",
+                  boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
+                },
+                transition: "transform 0.3s, box-shadow 0.3s",
+              }}>
+              🏥 Phòng khám
+            </Button>
+          </Box>
+        )}
+      </Box>
+      {role === "doctor" && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "4px",
+            mb: "8px",
+          }}>
+          <Box
+            sx={{
+              display: "flex",
+              gap: "4px",
+            }}>
+            <Typography sx={{ fontSize: AuthFontSize }}>
+              Chứng chỉ hành nghề
+            </Typography>
+            <Typography color="error" sx={{ fontSize: AuthFontSize }}>
+              *
+            </Typography>
+          </Box>
+          <TextField
+            placeholder="Nhập mã chứng chỉ hành nghề"
+            value={doctorCode}
+            onChange={handleDoctorCodeChange}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                height: "48px",
+                borderRadius: "12px",
+
+                "& fieldset": {
+                  border: "2px solid #E0E0E0",
+                  transition: "all 0.3s ease",
+                },
+
+                "&:hover fieldset": {
+                  borderColor: "#bdbdbd",
+                },
+
+                "&.Mui-focused fieldset": {
+                  borderColor: "blue",
+                },
+              },
+
+              "& .MuiInputBase-input": {
+                height: "100%",
+                boxSizing: "border-box",
+                color: "black",
+              },
+
+              "& .MuiInputBase-input::placeholder": {
+                color: "#bdbdbd",
+                opacity: 1,
+              },
+            }}
+          />
+          <Box>
+            <Typography color="error" sx={{ fontSize: "12px" }}>
+              {doctorCodeError}
+            </Typography>
+          </Box>
+        </Box>
+      )}
+      {role === "clinic" && (
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "column",
+            gap: "4px",
+            mb: "8px",
+          }}>
+          <Box
+            sx={{
+              display: "flex",
+              gap: "4px",
+            }}>
+            <Typography sx={{ fontSize: AuthFontSize }}>
+              Giấy phép kinh doanh
+            </Typography>
+            <Typography color="error" sx={{ fontSize: AuthFontSize }}>
+              *
+            </Typography>
+          </Box>
+          <TextField
+            placeholder="Nhập mã giấy phép kinh doanh"
+            value={clinicCode}
+            onChange={handleClinicCodeChange}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                height: "48px",
+                borderRadius: "12px",
+
+                "& fieldset": {
+                  border: "2px solid #E0E0E0",
+                  transition: "all 0.3s ease",
+                },
+
+                "&:hover fieldset": {
+                  borderColor: "#bdbdbd",
+                },
+
+                "&.Mui-focused fieldset": {
+                  borderColor: "blue",
+                },
+              },
+
+              "& .MuiInputBase-input": {
+                height: "100%",
+                boxSizing: "border-box",
+                color: "black",
+              },
+
+              "& .MuiInputBase-input::placeholder": {
+                color: "#bdbdbd",
+                opacity: 1,
+              },
+            }}
+          />
+          <Box>
+            <Typography color="error" sx={{ fontSize: "12px" }}>
+              {clinicCodeError}
+            </Typography>
+          </Box>
+        </Box>
+      )}
       <Button
         variant="contained"
         disabled={isDisabled}

@@ -14,7 +14,8 @@ export default function SignUpForm() {
         flexDirection: "column",
         justifyContent: "flex-start",
         color: "black",
-        p: { xs: "16px", sm: "32px" },
+        px: { xs: "16px", sm: "32px" },
+        py: "8px",
         gap: "8px",
       }}>
       <Header />
