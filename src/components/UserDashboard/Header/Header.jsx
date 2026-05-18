@@ -1,0 +1,91 @@
+import Box from "@mui/material/Box";
+import Typography from "@mui/material/Typography";
+import Button from "@mui/material/Button";
+import ButtonBase from "@mui/material/ButtonBase";
+import DonutLargeOutlinedIcon from "@mui/icons-material/DonutLargeOutlined";
+import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNoneOutlined";
+import Avatar from "@mui/material/Avatar";
+
+export default function Header() {
+  return (
+    <Box
+      sx={{
+        height: "80px",
+        display: "flex",
+        justifyContent: "space-between",
+        px: "24px",
+        borderBottom: "2px solid #e0e0e0",
+      }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "8px",
+        }}>
+        <DonutLargeOutlinedIcon
+          sx={{
+            width: "32px",
+            height: "32px",
+            color: "black",
+          }}
+        />
+        <Typography
+          variant="h6"
+          sx={{
+            color: "black",
+            fontWeight: "bold",
+          }}>
+          Quản lý Sức khỏe Võng mạc
+        </Typography>
+      </Box>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          gap: "24px",
+        }}>
+        <ButtonBase
+          sx={{
+            cursor: "pointer",
+            "&:hover": {
+              backgroundColor: "#f0f0f0",
+              borderRadius: "8px",
+            },
+          }}>
+          <NotificationsNoneOutlinedIcon
+            sx={{
+              width: "32px",
+              height: "32px",
+              color: "black",
+            }}
+          />
+        </ButtonBase>
+        <ButtonBase
+          sx={{
+            cursor: "pointer",
+          }}>
+          <Avatar
+            sx={{
+              width: "32px",
+              height: "32px",
+            }}>
+            H
+          </Avatar>
+        </ButtonBase>
+        <Button
+          variant="contained"
+          sx={{
+            color: "white",
+            backgroundColor: "#e22626",
+            borderRadius: "8px",
+            fontSize: "16px",
+            fontWeight: "bold",
+          }}>
+          Đăng xuất
+        </Button>
+      </Box>
+    </Box>
+  );
+}
