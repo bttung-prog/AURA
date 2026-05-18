@@ -33,6 +33,7 @@ export default function Header() {
         <Typography
           variant="h6"
           sx={{
+            display: { xs: "none", sm: "block" },
             color: "black",
             fontWeight: "bold",
           }}>
@@ -77,10 +78,12 @@ export default function Header() {
         <Button
           variant="contained"
           sx={{
+            width: { xs: "95px", sm: "110px" },
+            height: "40px",
             color: "white",
             backgroundColor: "#e22626",
             borderRadius: "8px",
-            fontSize: "16px",
+            fontSize: { xs: "13px", sm: "16px" },
             fontWeight: "bold",
           }}>
           Đăng xuất
