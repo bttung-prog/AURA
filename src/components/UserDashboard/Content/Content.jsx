@@ -1,6 +1,7 @@
 import { Routes, Route } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Upload from "./Upload/Upload";
+import History from "./History/History";
 
 export default function Content() {
   return (
@@ -12,6 +13,7 @@ export default function Content() {
       }}>
       <Routes>
         <Route path="upload" element={<Upload />} />
+        <Route path="history" element={<History />} />
       </Routes>
     </Box>
   );

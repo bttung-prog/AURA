@@ -11,6 +11,10 @@ export default function Header() {
     <Box
       sx={{
         height: "80px",
+        position: "sticky",
+        top: 0,
+        zIndex: 1000,
+        backgroundColor: "white",
         display: "flex",
         justifyContent: "space-between",
         px: "24px",
