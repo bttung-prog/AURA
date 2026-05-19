@@ -69,10 +69,16 @@ export default function Body() {
     setPasswordError("");
   };
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
   const isDisabled = emailError || passwordError || !email || !password;
 
   return (
     <Box
+      component="form"
+      onSubmit={handleSubmit}
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -256,6 +262,7 @@ export default function Body() {
         </Typography>
       </Box>
       <Button
+        type="submit"
         variant="contained"
         disabled={isDisabled}
         sx={{
