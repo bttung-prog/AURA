@@ -53,10 +53,14 @@ export default function Navbar() {
       <Box
         sx={{
           height: "50px",
+          position: "sticky",
+          top: "80px",
           display: "flex",
           alignItems: "center",
           borderBottom: "2px solid #e0e0e0",
           px: "24px",
+          zIndex: 1000,
+          backgroundColor: "white",
         }}>
         {/* desktop */}
         <Box
