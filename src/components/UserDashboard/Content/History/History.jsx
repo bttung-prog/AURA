@@ -5,7 +5,7 @@ import Button from "@mui/material/Button";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 
-import Rows from "./Rows/Rows";
+import Row from "./Rows/Row";
 
 export default function History() {
   const [open, setOpen] = useState(false);
@@ -43,6 +43,7 @@ export default function History() {
           alignItems: "center",
           justifyContent: "space-between",
           gap: { xs: "8px", sm: "0px" },
+          px: { xs: "0px", sm: "48px" },
         }}>
         <Typography
           sx={{
@@ -168,54 +169,54 @@ export default function History() {
           }}>
           <Typography
             sx={{
-              width: { xs: "50px", sm: "210px" },
-              fontSize: { xs: "12px", sm: "16px" },
+              width: { xs: "50px", sm: "100px", md: "210px" },
+              fontSize: { xs: "12px", sm: "14px", md: "16px" },
               fontWeight: "bold",
             }}>
             Tên tệp
           </Typography>
           <Typography
             sx={{
-              width: { xs: "30px", sm: "120px" },
-              fontSize: { xs: "12px", sm: "16px" },
+              width: { xs: "30px", sm: "60px", md: "120px" },
+              fontSize: { xs: "12px", sm: "14px", md: "16px" },
               fontWeight: "bold",
             }}>
             Loại tệp
           </Typography>
           <Typography
             sx={{
-              width: { xs: "30px", sm: "120px" },
-              fontSize: { xs: "12px", sm: "16px" },
+              width: { xs: "30px", sm: "60px", md: "120px" },
+              fontSize: { xs: "12px", sm: "14px", md: "16px" },
               fontWeight: "bold",
             }}>
             Kích thước
           </Typography>
           <Typography
             sx={{
-              width: { xs: "60px", sm: "235px" },
-              fontSize: { xs: "12px", sm: "16px" },
+              width: { xs: "60px", sm: "120px", md: "235px" },
+              fontSize: { xs: "12px", sm: "14px", md: "16px" },
               fontWeight: "bold",
             }}>
             Trạng thái
           </Typography>
           <Typography
             sx={{
-              width: { xs: "50px", sm: "190px" },
-              fontSize: { xs: "12px", sm: "16px" },
+              width: { xs: "50px", sm: "100px", md: "190px" },
+              fontSize: { xs: "12px", sm: "14px", md: "16px" },
               fontWeight: "bold",
             }}>
             Ngày tải
           </Typography>
           <Typography
             sx={{
-              width: { xs: "40px", sm: "150px" },
-              fontSize: { xs: "12px", sm: "16px" },
+              width: { xs: "40px", sm: "80px", md: "150px" },
+              fontSize: { xs: "12px", sm: "14px", md: "16px" },
               fontWeight: "bold",
             }}>
             Hành động
           </Typography>
         </Box>
-        <Rows status={status} />
+        <Row status={status} />
       </Box>
     </Box>
   );
