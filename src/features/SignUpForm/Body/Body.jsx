@@ -174,6 +174,10 @@ export default function Body() {
     setClinicCodeError("");
   };
 
+  const handleSubmit = (event) => {
+    event.preventDefault();
+  };
+
   const isDisabled =
     userNameError ||
     emailError ||
@@ -188,6 +192,8 @@ export default function Body() {
 
   return (
     <Box
+      component="form"
+      onSubmit={handleSubmit}
       sx={{
         display: "flex",
         flexDirection: "column",
@@ -727,6 +733,7 @@ export default function Body() {
         </Box>
       )}
       <Button
+        type="submit"
         variant="contained"
         disabled={isDisabled}
         sx={{
