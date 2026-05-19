@@ -202,7 +202,7 @@ export default function Detail({ row, setSelectedRow }) {
                     backgroundColor: "rgb(72, 52, 212)",
                   },
                 }}>
-                🗨️ Tư vấn
+                🗨️ Tư vấn với bác sĩ
               </Button>
             </Box>
           </Box>
