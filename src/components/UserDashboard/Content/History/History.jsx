@@ -39,7 +39,8 @@ export default function History() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          p: "24px",
+          px: { xs: "0px", sm: "48px" },
+          py: "16px",
           gap: "16px",
         }}
       >
@@ -49,7 +50,6 @@ export default function History() {
             alignItems: "center",
             justifyContent: "space-between",
             gap: { xs: "8px", sm: "0px" },
-            px: { xs: "0px", sm: "48px" },
           }}
         >
           <Typography

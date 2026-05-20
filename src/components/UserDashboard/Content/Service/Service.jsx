@@ -37,6 +37,7 @@ export default function Service() {
       duration: "30 ngày",
     },
   ];
+
   return (
     <>
       <Helmet>
@@ -47,7 +48,8 @@ export default function Service() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          p: "24px",
+          px: { xs: "0px", sm: "48px" },
+          py: "16px",
           gap: "16px",
         }}
       >
@@ -56,7 +58,6 @@ export default function Service() {
             color: "black",
             fontSize: { xs: "16px", sm: "24px" },
             fontWeight: "bold",
-            px: { xs: "0px", sm: "48px" },
           }}
         >
           Gói dịch vụ
@@ -65,7 +66,6 @@ export default function Service() {
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            px: { xs: "0px", sm: "48px" },
             gap: { xs: "32px", sm: "64px" },
           }}
         >
@@ -186,6 +186,27 @@ export default function Service() {
               </Button>
             </Box>
           ))}
+        </Box>
+        <Box
+          sx={{
+            height: "250px",
+            display: "flex",
+            flexDirection: "column",
+            borderRadius: "16px",
+            backgroundColor: "white",
+            boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+            p: "24px",
+          }}
+        >
+          <Typography
+            sx={{
+              color: "black",
+              fontSize: { xs: "16px", sm: "24px" },
+              fontWeight: "bold",
+            }}
+          >
+            Lịch sử thanh toán
+          </Typography>
         </Box>
       </Box>
     </>
