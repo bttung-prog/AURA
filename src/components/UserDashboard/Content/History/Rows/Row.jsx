@@ -121,7 +121,8 @@ export default function Row({ status }) {
       sx={{
         display: "flex",
         flexDirection: "column",
-      }}>
+      }}
+    >
       {filteredRows.map((row, index) => (
         <Box
           key={index}
@@ -134,7 +135,8 @@ export default function Row({ status }) {
             "&:hover": {
               backgroundColor: "rgb(245, 246, 250)",
             },
-          }}>
+          }}
+        >
           <Typography
             sx={{
               width: { xs: "50px", sm: "100px", md: "210px" },
@@ -142,21 +144,24 @@ export default function Row({ status }) {
               overflow: "hidden",
               textOverflow: "ellipsis",
               whiteSpace: "nowrap",
-            }}>
+            }}
+          >
             {row.fileName}
           </Typography>
           <Typography
             sx={{
               width: { xs: "30px", sm: "60px", md: "120px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
-            }}>
+            }}
+          >
             {row.fileType}
           </Typography>
           <Typography
             sx={{
               width: { xs: "30px", sm: "60px", md: "120px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
-            }}>
+            }}
+          >
             {row.fileSize}
           </Typography>
           <Typography
@@ -165,14 +170,16 @@ export default function Row({ status }) {
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
               borderRadius: "24px",
               color: row.status ? "rgb(13, 148, 13)" : "rgb(240, 147, 43)",
-            }}>
+            }}
+          >
             {row.status ? "✓ Đã phân tích" : "⏳ Chưa phân tích"}
           </Typography>
           <Typography
             sx={{
               width: { xs: "50px", sm: "100px", md: "190px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
-            }}>
+            }}
+          >
             {row.uploadTime}
           </Typography>
           <Typography
@@ -185,7 +192,8 @@ export default function Row({ status }) {
                 color: "rgb(72, 52, 212)",
                 cursor: "pointer",
               },
-            }}>
+            }}
+          >
             {row.action}
           </Typography>
         </Box>

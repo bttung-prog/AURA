@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
@@ -29,195 +30,218 @@ export default function History() {
   }, []);
 
   return (
-    <Box
-      sx={{
-        flex: 1,
-        display: "flex",
-        flexDirection: "column",
-        p: "24px",
-        gap: "16px",
-      }}>
-      <Box
-        sx={{
-          display: "flex",
-          alignItems: "center",
-          justifyContent: "space-between",
-          gap: { xs: "8px", sm: "0px" },
-          px: { xs: "0px", sm: "48px" },
-        }}>
-        <Typography
-          sx={{
-            color: "black",
-            fontSize: { xs: "16px", sm: "24px" },
-            fontWeight: "bold",
-          }}>
-          Lịch sử tải ảnh
-        </Typography>
-        <Box
-          id="dropdown-button"
-          sx={{
-            display: "flex",
-            gap: "8px",
-          }}>
-          <Box
-            sx={{
-              position: "relative",
-            }}>
-            <Button
-              variant="outlined"
-              endIcon={
-                open ? <KeyboardArrowDownIcon /> : <KeyboardArrowUpIcon />
-              }
-              onClick={handleChange}
-              sx={{
-                width: { xs: "150px", sm: "170px" },
-                height: "40px",
-                borderRadius: "8px",
-                color: "black",
-                border: "0.5px solid #e0e0e0",
-                boxShadow: "0 0 16px rgba(83, 82, 237, 0.15)",
-                fontSize: { xs: "13px", sm: "16px" },
-                fontWeight: "bold",
-                "&:hover": {
-                  backgroundColor: "#e0e0e0",
-                },
-              }}>
-              {status}
-            </Button>
-            {open && (
-              <Box
-                sx={{
-                  position: "absolute",
-                  top: "100%",
-                  left: "0",
-                  right: "0",
-                  zIndex: 1,
-                  backgroundColor: "white",
-                  border: "0.5px solid #e0e0e0",
-                  borderRadius: "8px",
-                  boxShadow: "0 0 16px rgba(83, 82, 237, 0.15)",
-                }}>
-                <Button
-                  onClick={() => handleStatusChange("Tất cả")}
-                  sx={{
-                    width: "100%",
-                    height: "40px",
-                    borderRadius: "0px",
-                    color: "black",
-                    border: "0.5px solid #e0e0e0",
-                    fontSize: { xs: "13px", sm: "16px" },
-                    "&:hover": {
-                      backgroundColor: "#e0e0e0",
-                    },
-                  }}>
-                  Tất cả
-                </Button>
-                <Button
-                  onClick={() => handleStatusChange("Chưa phân tích")}
-                  sx={{
-                    width: "100%",
-                    height: "40px",
-                    borderRadius: "0px",
-                    color: "black",
-                    border: "0.5px solid #e0e0e0",
-                    fontSize: { xs: "13px", sm: "16px" },
-                    "&:hover": {
-                      backgroundColor: "#e0e0e0",
-                    },
-                  }}>
-                  Chưa phân tích
-                </Button>
-                <Button
-                  onClick={() => handleStatusChange("Đã phân tích")}
-                  sx={{
-                    width: "100%",
-                    height: "40px",
-                    borderRadius: "0px",
-                    color: "black",
-                    border: "0.5px solid #e0e0e0",
-                    fontSize: { xs: "13px", sm: "16px" },
-                    "&:hover": {
-                      backgroundColor: "#e0e0e0",
-                    },
-                  }}>
-                  Đã phân tích
-                </Button>
-              </Box>
-            )}
-          </Box>
-        </Box>
-      </Box>
+    <>
+      <Helmet>
+        <title>Lịch sử</title>
+      </Helmet>
       <Box
         sx={{
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          alignItems: "center",
-          color: "black",
-        }}>
+          p: "24px",
+          gap: "16px",
+        }}
+      >
         <Box
           sx={{
-            height: "45px",
             display: "flex",
             alignItems: "center",
-            border: "0.5px solid #e0e0e0",
-            borderTopLeftRadius: "8px",
-            borderTopRightRadius: "8px",
-            backgroundColor: "rgb(245, 246, 250)",
-            color: "black",
-            px: "24px",
-          }}>
+            justifyContent: "space-between",
+            gap: { xs: "8px", sm: "0px" },
+            px: { xs: "0px", sm: "48px" },
+          }}
+        >
           <Typography
             sx={{
-              width: { xs: "50px", sm: "100px", md: "210px" },
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
+              color: "black",
+              fontSize: { xs: "16px", sm: "24px" },
               fontWeight: "bold",
-            }}>
-            Tên tệp
+            }}
+          >
+            Lịch sử tải ảnh
           </Typography>
-          <Typography
+          <Box
+            id="dropdown-button"
             sx={{
-              width: { xs: "30px", sm: "60px", md: "120px" },
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              fontWeight: "bold",
-            }}>
-            Loại tệp
-          </Typography>
-          <Typography
-            sx={{
-              width: { xs: "30px", sm: "60px", md: "120px" },
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              fontWeight: "bold",
-            }}>
-            Kích thước
-          </Typography>
-          <Typography
-            sx={{
-              width: { xs: "60px", sm: "120px", md: "235px" },
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              fontWeight: "bold",
-            }}>
-            Trạng thái
-          </Typography>
-          <Typography
-            sx={{
-              width: { xs: "50px", sm: "100px", md: "190px" },
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              fontWeight: "bold",
-            }}>
-            Ngày tải
-          </Typography>
-          <Typography
-            sx={{
-              width: { xs: "40px", sm: "80px", md: "150px" },
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              fontWeight: "bold",
-            }}>
-            Hành động
-          </Typography>
+              display: "flex",
+              gap: "8px",
+            }}
+          >
+            <Box
+              sx={{
+                position: "relative",
+              }}
+            >
+              <Button
+                variant="outlined"
+                endIcon={
+                  open ? <KeyboardArrowDownIcon /> : <KeyboardArrowUpIcon />
+                }
+                onClick={handleChange}
+                sx={{
+                  width: { xs: "150px", sm: "170px" },
+                  height: "40px",
+                  borderRadius: "8px",
+                  color: "black",
+                  border: "0.5px solid #e0e0e0",
+                  boxShadow: "0 0 16px rgba(83, 82, 237, 0.15)",
+                  fontSize: { xs: "13px", sm: "16px" },
+                  fontWeight: "bold",
+                  "&:hover": {
+                    backgroundColor: "#e0e0e0",
+                  },
+                }}
+              >
+                {status}
+              </Button>
+              {open && (
+                <Box
+                  sx={{
+                    position: "absolute",
+                    top: "100%",
+                    left: "0",
+                    right: "0",
+                    zIndex: 1,
+                    backgroundColor: "white",
+                    border: "0.5px solid #e0e0e0",
+                    borderRadius: "8px",
+                    boxShadow: "0 0 16px rgba(83, 82, 237, 0.15)",
+                  }}
+                >
+                  <Button
+                    onClick={() => handleStatusChange("Tất cả")}
+                    sx={{
+                      width: "100%",
+                      height: "40px",
+                      borderRadius: "0px",
+                      color: "black",
+                      border: "0.5px solid #e0e0e0",
+                      fontSize: { xs: "13px", sm: "16px" },
+                      "&:hover": {
+                        backgroundColor: "#e0e0e0",
+                      },
+                    }}
+                  >
+                    Tất cả
+                  </Button>
+                  <Button
+                    onClick={() => handleStatusChange("Chưa phân tích")}
+                    sx={{
+                      width: "100%",
+                      height: "40px",
+                      borderRadius: "0px",
+                      color: "black",
+                      border: "0.5px solid #e0e0e0",
+                      fontSize: { xs: "13px", sm: "16px" },
+                      "&:hover": {
+                        backgroundColor: "#e0e0e0",
+                      },
+                    }}
+                  >
+                    Chưa phân tích
+                  </Button>
+                  <Button
+                    onClick={() => handleStatusChange("Đã phân tích")}
+                    sx={{
+                      width: "100%",
+                      height: "40px",
+                      borderRadius: "0px",
+                      color: "black",
+                      border: "0.5px solid #e0e0e0",
+                      fontSize: { xs: "13px", sm: "16px" },
+                      "&:hover": {
+                        backgroundColor: "#e0e0e0",
+                      },
+                    }}
+                  >
+                    Đã phân tích
+                  </Button>
+                </Box>
+              )}
+            </Box>
+          </Box>
         </Box>
-        <Row status={status} />
+        <Box
+          sx={{
+            flex: 1,
+            display: "flex",
+            flexDirection: "column",
+            alignItems: "center",
+            color: "black",
+          }}
+        >
+          <Box
+            sx={{
+              height: "45px",
+              display: "flex",
+              alignItems: "center",
+              border: "0.5px solid #e0e0e0",
+              borderTopLeftRadius: "8px",
+              borderTopRightRadius: "8px",
+              backgroundColor: "rgb(245, 246, 250)",
+              color: "black",
+              px: "24px",
+            }}
+          >
+            <Typography
+              sx={{
+                width: { xs: "50px", sm: "100px", md: "210px" },
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: "bold",
+              }}
+            >
+              Tên tệp
+            </Typography>
+            <Typography
+              sx={{
+                width: { xs: "30px", sm: "60px", md: "120px" },
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: "bold",
+              }}
+            >
+              Loại tệp
+            </Typography>
+            <Typography
+              sx={{
+                width: { xs: "30px", sm: "60px", md: "120px" },
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: "bold",
+              }}
+            >
+              Kích thước
+            </Typography>
+            <Typography
+              sx={{
+                width: { xs: "60px", sm: "120px", md: "235px" },
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: "bold",
+              }}
+            >
+              Trạng thái
+            </Typography>
+            <Typography
+              sx={{
+                width: { xs: "50px", sm: "100px", md: "190px" },
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: "bold",
+              }}
+            >
+              Ngày tải
+            </Typography>
+            <Typography
+              sx={{
+                width: { xs: "40px", sm: "80px", md: "150px" },
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: "bold",
+              }}
+            >
+              Hành động
+            </Typography>
+          </Box>
+          <Row status={status} />
+        </Box>
       </Box>
-    </Box>
+    </>
   );
 }
