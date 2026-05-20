@@ -47,7 +47,8 @@ export default function Clinic() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          p: "24px",
+          px: { xs: "0px", sm: "48px" },
+          py: "16px",
           gap: "16px",
         }}
       >
@@ -56,7 +57,6 @@ export default function Clinic() {
             color: "black",
             fontSize: { xs: "16px", sm: "24px" },
             fontWeight: "bold",
-            px: { xs: "0px", sm: "48px" },
           }}
         >
           Phòng khám
@@ -65,7 +65,6 @@ export default function Clinic() {
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            px: { xs: "0px", sm: "48px" },
             gap: "32px",
           }}
         >
