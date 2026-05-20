@@ -61,14 +61,16 @@ export default function Navbar() {
           px: "24px",
           zIndex: 1000,
           backgroundColor: "white",
-        }}>
+        }}
+      >
         {/* desktop */}
         <Box
           sx={{
             height: "100%",
             display: { xs: "none", md: "flex" },
             gap: "32px",
-          }}>
+          }}
+        >
           {menuItems.map((item) => (
             <Box
               key={item.value}
@@ -88,14 +90,16 @@ export default function Navbar() {
                 "&:hover": {
                   backgroundColor: "#f5f5f5",
                 },
-              }}>
+              }}
+            >
               <Typography
                 sx={{
                   color:
                     activeTab === item.value ? "rgb(5, 139, 222)" : "black",
                   fontSize: "16px",
                   fontWeight: "bold",
-                }}>
+                }}
+              >
                 {item.label}
               </Typography>
             </Box>
@@ -107,7 +111,8 @@ export default function Navbar() {
             height: "100%",
             display: { xs: "flex", md: "none" },
             alignItems: "center",
-          }}>
+          }}
+        >
           <IconButton onClick={() => setOpenDrawer(true)}>
             <MenuIcon
               sx={{
@@ -131,7 +136,8 @@ export default function Navbar() {
             gap: "20px",
             px: "12px",
           },
-        }}>
+        }}
+      >
         <Typography
           sx={{
             display: "flex",
@@ -141,7 +147,8 @@ export default function Navbar() {
             fontSize: "18px",
             fontWeight: "bold",
             mt: "8px",
-          }}>
+          }}
+        >
           Quản lý Sức khỏe Võng mạc
         </Typography>
         {menuItems.map((item) => (
@@ -164,13 +171,15 @@ export default function Navbar() {
               "&:hover": {
                 backgroundColor: "#f5f5f5",
               },
-            }}>
+            }}
+          >
             <Typography
               sx={{
                 color: activeTab === item.value ? "rgb(5, 139, 222)" : "black",
                 fontSize: "16px",
                 fontWeight: "bold",
-              }}>
+              }}
+            >
               {item.label}
             </Typography>
           </Box>

@@ -19,14 +19,16 @@ export default function Header() {
         justifyContent: "space-between",
         px: "24px",
         borderBottom: "2px solid #e0e0e0",
-      }}>
+      }}
+    >
       <Box
         sx={{
           display: "flex",
           justifyContent: "center",
           alignItems: "center",
           gap: "8px",
-        }}>
+        }}
+      >
         <DonutLargeOutlinedIcon
           sx={{
             width: "32px",
@@ -40,7 +42,8 @@ export default function Header() {
             display: { xs: "none", sm: "block" },
             color: "black",
             fontWeight: "bold",
-          }}>
+          }}
+        >
           Quản lý Sức khỏe Võng mạc
         </Typography>
       </Box>
@@ -50,7 +53,8 @@ export default function Header() {
           justifyContent: "center",
           alignItems: "center",
           gap: "24px",
-        }}>
+        }}
+      >
         <ButtonBase
           sx={{
             cursor: "pointer",
@@ -58,7 +62,8 @@ export default function Header() {
               backgroundColor: "#f0f0f0",
               borderRadius: "8px",
             },
-          }}>
+          }}
+        >
           <NotificationsNoneOutlinedIcon
             sx={{
               width: "32px",
@@ -70,12 +75,14 @@ export default function Header() {
         <ButtonBase
           sx={{
             cursor: "pointer",
-          }}>
+          }}
+        >
           <Avatar
             sx={{
               width: "32px",
               height: "32px",
-            }}>
+            }}
+          >
             H
           </Avatar>
         </ButtonBase>
@@ -89,7 +96,8 @@ export default function Header() {
             borderRadius: "8px",
             fontSize: { xs: "13px", sm: "16px" },
             fontWeight: "bold",
-          }}>
+          }}
+        >
           Đăng xuất
         </Button>
       </Box>
