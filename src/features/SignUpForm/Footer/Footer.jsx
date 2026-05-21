@@ -11,19 +11,22 @@ export default function Footer() {
         justifyContent: "center",
         alignItems: "center",
         gap: "4px",
-      }}>
+      }}
+    >
       <Typography sx={{ fontSize: AuthFontSize }}>Đã có tài khoản?</Typography>
       <Link to="/sign-in">
         <Typography
           sx={{
             fontSize: AuthFontSize,
-            color: "#1871D0",
+            color: "rgb(58, 226, 240)",
             cursor: "pointer",
             "&:hover": {
               textDecoration: "underline",
+              color: "rgb(163, 232, 237)",
             },
             transition: "color 0.2s",
-          }}>
+          }}
+        >
           Đăng nhập
         </Typography>
       </Link>
