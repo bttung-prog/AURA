@@ -5,7 +5,7 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 
 export default function Service() {
-  const [selectedService, setSelectedService] = useState(null);
+  const [selectedService, setSelectedService] = useState(0);
 
   const handleSelectService = (index) => {
     setSelectedService(index);
@@ -66,7 +66,7 @@ export default function Service() {
           sx={{
             display: "flex",
             flexWrap: "wrap",
-            gap: { xs: "32px", sm: "64px" },
+            gap: { xs: "32px", sm: "100px" },
           }}
         >
           {services.map((service, index) => (
