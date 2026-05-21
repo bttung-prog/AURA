@@ -83,19 +83,22 @@ export default function Body() {
         display: "flex",
         flexDirection: "column",
         gap: "16px",
-      }}>
+      }}
+    >
       <Box
         sx={{
           height: "110px",
           display: "flex",
           flexDirection: "column",
           gap: "8px",
-        }}>
+        }}
+      >
         <Box
           sx={{
             display: "flex",
             gap: "4px",
-          }}>
+          }}
+        >
           <Typography sx={{ fontSize: AuthFontSize }}>Email</Typography>
           <Typography color="error" sx={{ fontSize: AuthFontSize }}>
             *
@@ -111,27 +114,26 @@ export default function Body() {
               borderRadius: "12px",
 
               "& fieldset": {
-                border: "2px solid #E0E0E0",
+                border: "2px solid rgba(58, 226, 240, 0.5)",
                 transition: "all 0.3s ease",
               },
 
               "&:hover fieldset": {
-                borderColor: "#bdbdbd",
+                borderColor: "rgba(58, 226, 240, 0.8)",
               },
 
               "&.Mui-focused fieldset": {
-                borderColor: "blue",
+                borderColor: "rgba(58, 226, 240, 1)",
               },
             },
 
             "& .MuiInputBase-input": {
               height: "100%",
               boxSizing: "border-box",
-              color: "black",
             },
 
             "& .MuiInputBase-input::placeholder": {
-              color: "#bdbdbd",
+              color: "rgba(255, 255, 255, 0.6)",
               opacity: 1,
             },
           }}
@@ -148,7 +150,8 @@ export default function Body() {
           display: "flex",
           flexDirection: "column",
           gap: "8px",
-        }}>
+        }}
+      >
         <Box sx={{ display: "flex", gap: "4px" }}>
           <Typography sx={{ fontSize: AuthFontSize }}>Mật khẩu</Typography>
           <Typography color="error" sx={{ fontSize: AuthFontSize }}>
@@ -169,8 +172,9 @@ export default function Body() {
                     sx={{
                       width: "24px",
                       height: "24px",
-                      color: "#333",
-                    }}>
+                      color: "rgb(58, 226, 240, 1)",
+                    }}
+                  >
                     {showPassword ? <VisibilityIcon /> : <VisibilityOffIcon />}
                   </IconButton>
                 </InputAdornment>
@@ -183,27 +187,27 @@ export default function Body() {
               borderRadius: "12px",
 
               "& fieldset": {
-                border: "2px solid #E0E0E0",
+                border: "2px solid rgba(58, 226, 240, 0.4)",
                 transition: "all 0.3s ease",
               },
 
               "&:hover fieldset": {
-                borderColor: "#bdbdbd",
+                borderColor: "rgba(58, 226, 240, 0.8)",
               },
 
               "&.Mui-focused fieldset": {
-                borderColor: "blue",
+                borderColor: "rgba(58, 226, 240, 1)",
               },
             },
 
             "& .MuiInputBase-input": {
               height: "100%",
               boxSizing: "border-box",
-              color: "black",
+              color: "white",
             },
 
             "& .MuiInputBase-input::placeholder": {
-              color: "#bdbdbd",
+              color: "rgba(255, 255, 255, 0.6)",
               opacity: 1,
             },
           }}
@@ -218,7 +222,8 @@ export default function Body() {
         sx={{
           display: "flex",
           justifyContent: "space-between",
-        }}>
+        }}
+      >
         <FormControlLabel
           control={
             <Checkbox
@@ -230,7 +235,7 @@ export default function Body() {
                   height: "18px",
                 },
                 "&.Mui-checked": {
-                  color: "#1871D0",
+                  color: "rgb(58, 226, 240)",
                 },
               }}
             />
@@ -243,21 +248,22 @@ export default function Body() {
               fontSize: { xs: "13px", sm: "15px" },
             },
             "&:hover .MuiCheckbox-root": {
-              color: "#1565c0",
+              color: "rgb(163, 232, 237)",
             },
           }}
         />
         <Typography
           sx={{
             fontSize: AuthFontSize,
-            color: "#1871D0",
+            color: "rgb(58, 226, 240)",
             cursor: "pointer",
             "&:hover": {
               textDecoration: "underline",
-              color: "#764ba2",
+              color: "rgb(163, 232, 237)",
             },
             transition: "color 0.2s",
-          }}>
+          }}
+        >
           Quên mật khẩu
         </Typography>
       </Box>
@@ -269,7 +275,7 @@ export default function Body() {
           width: "100%",
           height: "52px",
           borderRadius: "12px",
-          background: "linear-gradient(135deg, #667eea 0%, #764ba2 100%)",
+          backgroundColor: "#1976D2",
           color: "white",
           fontSize: "16px",
           fontWeight: "bold",
@@ -278,7 +284,13 @@ export default function Body() {
             boxShadow: "0 10px 25px rgba(102, 126, 234, 0.3)",
           },
           transition: "transform 0.3s, box-shadow 0.3s",
-        }}>
+          "&.Mui-disabled": {
+            backgroundColor: "#1976D2",
+            color: "white",
+            opacity: 0.5,
+          },
+        }}
+      >
         Đăng nhập
       </Button>
     </Box>

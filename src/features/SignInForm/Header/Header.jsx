@@ -11,16 +11,19 @@ export default function Header() {
         alignItems: "center",
         justifyContent: "center",
         gap: "8px",
-      }}>
+      }}
+    >
       <Typography
         variant="h1"
         fontWeight="bold"
         sx={{
+          color: "rgb(58, 226, 240)",
           fontSize: { xs: "24px", sm: "32px" },
-        }}>
+        }}
+      >
         Đăng Nhập
       </Typography>
-      <Typography sx={{ fontSize: AuthFontSize }}>
+      <Typography sx={{ color: "rgb(163, 232, 237)", fontSize: AuthFontSize }}>
         Quản lý sức khỏe võng mạc của bạn
       </Typography>
     </Box>
