@@ -1,3 +1,4 @@
+import { useState } from "react";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -5,8 +6,11 @@ import Button from "@mui/material/Button";
 import Avatar from "@mui/material/Avatar";
 import TextField from "@mui/material/TextField";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
+import UpdateInfo from "./UpdateInfo/UpdateInfo";
 
 export default function Profile() {
+  const [updateInfo, setUpdateInfo] = useState(false);
+
   const user = {
     name: "Hà Văn Quốc Bảo",
     email: "fake@gmail.com",
@@ -494,6 +498,7 @@ export default function Profile() {
                 }}
               >
                 <Button
+                  onClick={() => setUpdateInfo(true)}
                   variant="contained"
                   size="medium"
                   sx={{
@@ -518,6 +523,7 @@ export default function Profile() {
           </Box>
         </Box>
       </Box>
+      {updateInfo && <UpdateInfo setUpdateInfo={setUpdateInfo} />}
     </>
   );
 }
