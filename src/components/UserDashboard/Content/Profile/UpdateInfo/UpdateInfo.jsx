@@ -539,17 +539,36 @@ export default function UpdateInfo({ setUpdateInfo }) {
             }}
           />
         </Box>
-        <Button
-          variant="contained"
-          size="medium"
+        <Box
           sx={{
-            width: { xs: "45%", sm: "20%" },
-            backgroundColor: "rgb(83, 82, 237)",
-            fontWeight: "bold",
+            width: "100%",
+            display: "flex",
+            gap: "16px",
           }}
         >
-          Lưu thay đổi
-        </Button>
+          <Button
+            variant="contained"
+            size="medium"
+            sx={{
+              width: { xs: "45%", sm: "20%" },
+              backgroundColor: "rgb(83, 82, 237)",
+              fontWeight: "bold",
+            }}
+          >
+            Lưu thay đổi
+          </Button>
+          <Button
+            onClick={() => setUpdateInfo(false)}
+            variant="contained"
+            size="medium"
+            sx={{
+              backgroundColor: "rgba(239, 80, 96, 1)",
+              fontWeight: "bold",
+            }}
+          >
+            Hủy
+          </Button>
+        </Box>
       </Box>
     </Box>
   );

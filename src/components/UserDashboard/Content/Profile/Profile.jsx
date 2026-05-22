@@ -8,10 +8,12 @@ import TextField from "@mui/material/TextField";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import UpdateInfo from "./UpdateInfo/UpdateInfo";
 import ChangePassword from "./ChangePassword/ChangePassword";
+import ChangeImage from "./ChangeImage/ChangeImage";
 
 export default function Profile() {
   const [updateInfo, setUpdateInfo] = useState(false);
   const [changePassword, setChangePassword] = useState(false);
+  const [changeImage, setChangeImage] = useState(false);
 
   const user = {
     name: "Hà Văn Quốc Bảo",
@@ -108,6 +110,7 @@ export default function Profile() {
                   Email
                 </Typography>
                 <Typography
+                  onClick={() => setChangeImage(true)}
                   sx={{
                     color: "rgb(83, 82, 237)",
                     fontWeight: "bold",
@@ -530,6 +533,7 @@ export default function Profile() {
       {changePassword && (
         <ChangePassword setChangePassword={setChangePassword} />
       )}
+      {changeImage && <ChangeImage setChangeImage={setChangeImage} />}
     </>
   );
 }
