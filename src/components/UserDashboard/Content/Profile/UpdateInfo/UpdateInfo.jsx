@@ -433,6 +433,7 @@ export default function UpdateInfo({ setUpdateInfo }) {
                   boxShadow: "0 4px 12px rgba(0, 0, 0, 0.1)",
                   display: "flex",
                   flexDirection: "column",
+                  backgroundColor: "white",
                   gap: "4px",
                 }}
               >
