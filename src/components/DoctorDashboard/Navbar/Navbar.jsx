@@ -37,11 +37,6 @@ export default function Navbar() {
       path: "/doctor/chat",
     },
     {
-      label: "🔬 Phân tích",
-      value: "analysis",
-      path: "/doctor/analysis",
-    },
-    {
       label: "👤 Hồ sơ",
       value: "profile",
       path: "/doctor/profile",
