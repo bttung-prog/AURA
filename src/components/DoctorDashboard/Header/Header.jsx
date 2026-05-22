@@ -44,7 +44,7 @@ export default function Header() {
             fontWeight: "bold",
           }}
         >
-          Bảng điều khiển bác sĩ
+          Bảng điều khiển bác sĩ 🧑‍⚕️
         </Typography>
       </Box>
       <Box
