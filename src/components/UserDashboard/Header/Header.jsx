@@ -44,7 +44,7 @@ export default function Header() {
             fontWeight: "bold",
           }}
         >
-          Quản lý Sức khỏe Võng mạc
+          Bảng điều khiển người dùng
         </Typography>
       </Box>
       <Box
