@@ -18,8 +18,8 @@ export default function Navbar() {
   const menuItems = [
     {
       label: "📊 Thống kê",
-      value: "statistic",
-      path: "/doctor/statistic",
+      value: "statistics",
+      path: "/doctor/statistics",
     },
     {
       label: "👥 Bệnh nhân",
