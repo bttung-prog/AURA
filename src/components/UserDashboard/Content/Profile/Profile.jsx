@@ -7,9 +7,11 @@ import Avatar from "@mui/material/Avatar";
 import TextField from "@mui/material/TextField";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
 import UpdateInfo from "./UpdateInfo/UpdateInfo";
+import ChangePassword from "./ChangePassword/ChangePassword";
 
 export default function Profile() {
   const [updateInfo, setUpdateInfo] = useState(false);
+  const [changePassword, setChangePassword] = useState(false);
 
   const user = {
     name: "Hà Văn Quốc Bảo",
@@ -509,6 +511,7 @@ export default function Profile() {
                   Cập nhật thông tin
                 </Button>
                 <Button
+                  onClick={() => setChangePassword(true)}
                   variant="contained"
                   size="medium"
                   sx={{
@@ -524,6 +527,9 @@ export default function Profile() {
         </Box>
       </Box>
       {updateInfo && <UpdateInfo setUpdateInfo={setUpdateInfo} />}
+      {changePassword && (
+        <ChangePassword setChangePassword={setChangePassword} />
+      )}
     </>
   );
 }
