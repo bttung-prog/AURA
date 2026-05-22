@@ -23,6 +23,7 @@ export default function Profile() {
     gender: "Nam",
     address: "123 Đường ABC, Quận 1, TP.HCM",
   };
+
   return (
     <>
       <Helmet>

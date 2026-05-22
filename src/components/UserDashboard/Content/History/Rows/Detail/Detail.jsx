@@ -16,7 +16,8 @@ export default function Detail({ row, setSelectedRow }) {
         display: "flex",
         justifyContent: "center",
         alignItems: "center",
-      }}>
+      }}
+    >
       <Box
         sx={{
           width: { xs: "95%", sm: "1000px" },
@@ -30,7 +31,8 @@ export default function Detail({ row, setSelectedRow }) {
           borderRadius: "16px",
           overflow: "hidden",
           overflowY: "auto",
-        }}>
+        }}
+      >
         <Box
           sx={{
             display: "flex",
@@ -40,12 +42,14 @@ export default function Detail({ row, setSelectedRow }) {
             top: 0,
             zIndex: 1000,
             backgroundColor: "rgb(255, 255, 250)",
-          }}>
+          }}
+        >
           <Typography
             sx={{
               fontSize: { xs: "18px", sm: "24px" },
               fontWeight: "bold",
-            }}>
+            }}
+          >
             Chi tiết phân tích
           </Typography>
           <Button
@@ -59,7 +63,8 @@ export default function Detail({ row, setSelectedRow }) {
               "&:hover": {
                 backgroundColor: "#e0e0e0",
               },
-            }}>
+            }}
+          >
             Đóng
           </Button>
         </Box>
@@ -70,7 +75,8 @@ export default function Detail({ row, setSelectedRow }) {
             flexDirection: { xs: "column", sm: "row" },
             justifyContent: "space-between",
             gap: "8px",
-          }}>
+          }}
+        >
           {/* Image */}
           <Box
             sx={{
@@ -81,12 +87,14 @@ export default function Detail({ row, setSelectedRow }) {
               border: "1px solid #eee",
               boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
               p: "16px",
-            }}>
+            }}
+          >
             <Typography
               sx={{
                 fontWeight: "bold",
                 fontSize: { xs: "13px", sm: "16px" },
-              }}>
+              }}
+            >
               Ảnh gốc
             </Typography>
           </Box>
@@ -104,12 +112,14 @@ export default function Detail({ row, setSelectedRow }) {
               gap: "8px",
               p: "16px",
               overflowY: "auto",
-            }}>
+            }}
+          >
             <Typography
               sx={{
                 fontSize: { xs: "13px", sm: "16px" },
                 fontWeight: "bold",
-              }}>
+              }}
+            >
               Kết quả phân tích AI
             </Typography>
             <Box
@@ -120,18 +130,21 @@ export default function Detail({ row, setSelectedRow }) {
                 backgroundColor: "rgb(245, 246, 250)",
                 p: "12px",
                 borderRadius: "8px",
-              }}>
+              }}
+            >
               <Typography
                 sx={{
                   fontSize: { xs: "13px", sm: "16px" },
-                }}>
+                }}
+              >
                 Tình trạng:
               </Typography>
               <Typography
                 sx={{
                   fontSize: { xs: "13px", sm: "16px" },
                   color: row.status ? "rgb(13, 148, 13)" : "rgb(240, 147, 43)",
-                }}>
+                }}
+              >
                 {row.status ? "✓ Đã phân tích" : "⏳ Chưa phân tích"}
               </Typography>
             </Box>
@@ -144,12 +157,14 @@ export default function Detail({ row, setSelectedRow }) {
                 p: "12px",
                 borderRadius: "8px",
                 gap: "8px",
-              }}>
+              }}
+            >
               <Typography
                 sx={{
                   fontSize: { xs: "13px", sm: "16px" },
                   fontWeight: "bold",
-                }}>
+                }}
+              >
                 Chi tiết:
               </Typography>
               <Typography sx={{ fontSize: { xs: "13px", sm: "16px" } }}>
@@ -175,33 +190,34 @@ export default function Detail({ row, setSelectedRow }) {
               sx={{
                 display: "flex",
                 gap: "16px",
-              }}>
+              }}
+            >
               <Button
                 variant="contained"
                 sx={{
                   height: { xs: "40px", sm: "auto" },
-                  textTransform: "none",
                   fontSize: { xs: "13px", sm: "16px" },
                   fontWeight: "medium",
                   backgroundColor: "rgb(83, 82, 237)",
                   "&:hover": {
                     backgroundColor: "rgb(72, 52, 212)",
                   },
-                }}>
+                }}
+              >
                 📄 Tải xuống PDF
               </Button>
               <Button
                 variant="contained"
                 sx={{
                   height: { xs: "40px", sm: "auto" },
-                  textTransform: "none",
                   fontSize: { xs: "13px", sm: "16px" },
                   fontWeight: "medium",
                   backgroundColor: "rgb(83, 82, 237)",
                   "&:hover": {
                     backgroundColor: "rgb(72, 52, 212)",
                   },
-                }}>
+                }}
+              >
                 🗨️ Tư vấn với bác sĩ
               </Button>
             </Box>

@@ -16,7 +16,6 @@ export default function Row({ status }) {
       status: false,
       riskLevel: "Thấp",
       description: "Chưa phát hiện dấu hiệu bất thường",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Kiểm tra đáy mắt",
@@ -26,7 +25,6 @@ export default function Row({ status }) {
       status: true,
       riskLevel: "Cao",
       description: "Có dấu hiệu tổn thương võng mạc",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Phân tích mắt trái",
@@ -36,7 +34,6 @@ export default function Row({ status }) {
       status: false,
       riskLevel: "Trung bình",
       description: "Ảnh mờ nhẹ, cần kiểm tra lại",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Quét võng mạc bệnh nhân A",
@@ -46,7 +43,6 @@ export default function Row({ status }) {
       status: true,
       riskLevel: "Cao",
       description: "Phát hiện vùng xuất huyết nhỏ",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Kiểm tra thị lực",
@@ -56,7 +52,6 @@ export default function Row({ status }) {
       status: false,
       riskLevel: "Thấp",
       description: "Không phát hiện bất thường",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Phân tích võng mạc mắt phải",
@@ -66,7 +61,6 @@ export default function Row({ status }) {
       status: true,
       riskLevel: "Trung bình",
       description: "Có dấu hiệu mạch máu giãn nhẹ",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Ảnh đáy mắt",
@@ -76,7 +70,6 @@ export default function Row({ status }) {
       status: false,
       riskLevel: "Thấp",
       description: "Ảnh đủ điều kiện phân tích",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Kiểm tra võng mạc định kỳ",
@@ -86,7 +79,6 @@ export default function Row({ status }) {
       status: true,
       riskLevel: "Cao",
       description: "Phát hiện nguy cơ tiểu đường võng mạc",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Phân tích mắt tổng quát",
@@ -96,7 +88,6 @@ export default function Row({ status }) {
       status: false,
       riskLevel: "Trung bình",
       description: "Cần chụp lại để tăng độ chính xác",
-      action: "Xem chi tiết",
     },
     {
       fileName: "Quét mắt AI",
@@ -106,7 +97,6 @@ export default function Row({ status }) {
       status: true,
       riskLevel: "Cao",
       description: "Phát hiện nhiều vùng bất thường",
-      action: "Xem chi tiết",
     },
   ];
 
@@ -194,7 +184,7 @@ export default function Row({ status }) {
               },
             }}
           >
-            {row.action}
+            Xem chi tiết
           </Typography>
         </Box>
       ))}
