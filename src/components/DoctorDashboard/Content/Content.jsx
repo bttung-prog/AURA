@@ -3,6 +3,7 @@ import Box from "@mui/material/Box";
 import Statistic from "./Statistic/Statistic";
 import Patient from "./Patient/Patient";
 import MedicalRecord from "./MedicalRecord/MedicalRecord";
+import Profile from "./Profile/Profile";
 
 export default function Content() {
   return (
@@ -17,6 +18,7 @@ export default function Content() {
         <Route path="statistics" element={<Statistic />} />
         <Route path="patients" element={<Patient />} />
         <Route path="medical-records" element={<MedicalRecord />} />
+        <Route path="profile" element={<Profile />} />
       </Routes>
     </Box>
   );
