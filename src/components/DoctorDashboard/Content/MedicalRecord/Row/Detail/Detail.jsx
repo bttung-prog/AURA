@@ -279,7 +279,7 @@ export default function Detail({ record, setSelectedRecord }) {
               Tuổi / Giới tính
             </Typography>
             <TextField
-              value={record.age + "/" + record.gender}
+              value={record.age + " / " + record.gender}
               slotProps={{
                 input: {
                   readOnly: true,

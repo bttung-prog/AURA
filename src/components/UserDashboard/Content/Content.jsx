@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Upload from "./Upload/Upload";
 import History from "./History/History";
@@ -17,6 +17,7 @@ export default function Content() {
       }}
     >
       <Routes>
+        <Route path="*" element={<Navigate to="upload" replace />} />
         <Route path="upload" element={<Upload />} />
         <Route path="history" element={<History />} />
         <Route path="clinic" element={<Clinic />} />
