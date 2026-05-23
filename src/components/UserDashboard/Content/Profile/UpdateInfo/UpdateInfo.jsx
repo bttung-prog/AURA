@@ -490,59 +490,6 @@ export default function UpdateInfo({ setUpdateInfo }) {
           sx={{
             width: "100%",
             display: "flex",
-            flexDirection: "column",
-            gap: "8px",
-          }}
-        >
-          <Typography
-            sx={{
-              fontWeight: "bold",
-              fontSize: { xs: "14px", sm: "16px" },
-              color: "black",
-            }}
-          >
-            Địa chỉ
-          </Typography>
-          <TextField
-            placeholder="Nhập địa chỉ"
-            multiline
-            rows={4}
-            sx={{
-              "& .MuiOutlinedInput-root": {
-                height: "100px",
-                borderRadius: "12px",
-
-                "& fieldset": {
-                  border: "2px solid #E0E0E0",
-                  transition: "all 0.3s ease",
-                },
-
-                "&:hover fieldset": {
-                  borderColor: "#bdbdbd",
-                },
-
-                "&.Mui-focused fieldset": {
-                  borderColor: "blue",
-                },
-              },
-
-              "& .MuiInputBase-input": {
-                height: "100%",
-                boxSizing: "border-box",
-                color: "black",
-              },
-
-              "& .MuiInputBase-input::placeholder": {
-                color: "#bdbdbd",
-                opacity: 1,
-              },
-            }}
-          />
-        </Box>
-        <Box
-          sx={{
-            width: "100%",
-            display: "flex",
             gap: "16px",
           }}
         >

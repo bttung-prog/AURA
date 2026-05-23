@@ -1,4 +1,4 @@
-import { Routes, Route } from "react-router-dom";
+import { Routes, Route, Navigate } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Statistic from "./Statistic/Statistic";
 import Patient from "./Patient/Patient";
@@ -15,6 +15,7 @@ export default function Content() {
       }}
     >
       <Routes>
+        <Route path="*" element={<Navigate to="statistics" replace />} />
         <Route path="statistics" element={<Statistic />} />
         <Route path="patients" element={<Patient />} />
         <Route path="medical-records" element={<MedicalRecord />} />
