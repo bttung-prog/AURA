@@ -53,8 +53,8 @@ export default function Navbar() {
     },
     {
       label: "🔍 Theo dõi ảnh",
-      value: "track-images",
-      path: "/clinic/track-images",
+      value: "track-image",
+      path: "/clinic/track-image",
     },
     {
       label: "ℹ️ Thông tin",

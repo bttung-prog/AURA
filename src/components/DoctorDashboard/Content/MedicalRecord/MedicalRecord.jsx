@@ -15,7 +15,7 @@ export default function MedicalRecord() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          px: { xs: "0px", sm: "48px" },
+          px: { xs: "4px", sm: "48px" },
           py: "16px",
           gap: "16px",
         }}
@@ -56,10 +56,12 @@ export default function MedicalRecord() {
         </Box>
         <Box
           sx={{
+            width: "100%",
+            overflowX: "auto",
             flex: 1,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
+            alignItems: { xs: "flex-start", sm: "center" },
             color: "black",
           }}
         >
@@ -78,7 +80,7 @@ export default function MedicalRecord() {
           >
             <Typography
               sx={{
-                width: { xs: "30px", sm: "100px" },
+                width: { xs: "80px", sm: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -87,7 +89,7 @@ export default function MedicalRecord() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", sm: "100px" },
+                width: { xs: "60px", sm: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -96,16 +98,16 @@ export default function MedicalRecord() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", sm: "150px" },
+                width: { xs: "100px", sm: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
             >
-              Tên
+              Họ và tên
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", sm: "50px" },
+                width: { xs: "40px", sm: "50px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -114,7 +116,7 @@ export default function MedicalRecord() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", sm: "70px" },
+                width: { xs: "60px", sm: "70px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -123,7 +125,7 @@ export default function MedicalRecord() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", sm: "150px" },
+                width: { xs: "90px", sm: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -132,7 +134,7 @@ export default function MedicalRecord() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", sm: "150px" },
+                width: { xs: "120px", sm: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -141,7 +143,7 @@ export default function MedicalRecord() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", sm: "150px" },
+                width: { xs: "90px", sm: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -150,7 +152,7 @@ export default function MedicalRecord() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", sm: "100px" },
+                width: { xs: "70px", sm: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
