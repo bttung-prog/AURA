@@ -84,7 +84,7 @@ export default function Row() {
           </Typography>
           <Typography
             sx={{
-              width: { xs: "60px", sm: "70px" },
+              width: { xs: "60px", sm: "90px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
               overflow: "hidden",
               textOverflow: "ellipsis",

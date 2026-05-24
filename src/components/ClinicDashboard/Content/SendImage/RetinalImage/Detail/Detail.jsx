@@ -50,7 +50,7 @@ export default function Detail({ record, setSelectedRecord }) {
               fontWeight: "bold",
             }}
           >
-            Chi tiết ảnh
+            Chi tiết hình ảnh
           </Typography>
           <Button
             variant="outlined"
@@ -341,7 +341,7 @@ export default function Detail({ record, setSelectedRecord }) {
                 color: "black",
               }}
             >
-              Ngày tạo
+              Ngày tải
             </Typography>
             <TextField
               value={record.uploadDate}

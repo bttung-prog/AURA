@@ -14,7 +14,7 @@ export default function Row() {
       gender: "Nam",
       phone: "0123456789",
       date: "01/01/2022",
-      status: "Đang điều trị",
+      status: false,
     },
     {
       id: "#BN002",
@@ -23,7 +23,7 @@ export default function Row() {
       gender: "Nữ",
       phone: "0123456790",
       date: "02/01/2022",
-      status: "Đã hoàn thành",
+      status: true,
     },
     {
       id: "#BN002",
@@ -32,7 +32,7 @@ export default function Row() {
       gender: "Nữ",
       phone: "0123456790",
       date: "02/01/2022",
-      status: "Đã hoàn thành",
+      status: true,
     },
     {
       id: "#BN002",
@@ -41,7 +41,7 @@ export default function Row() {
       gender: "Nữ",
       phone: "0123456790",
       date: "02/01/2022",
-      status: "Đã hoàn thành",
+      status: true,
     },
     {
       id: "#BN002",
@@ -50,7 +50,7 @@ export default function Row() {
       gender: "Nữ",
       phone: "0123456790",
       date: "02/01/2022",
-      status: "Đã hoàn thành",
+      status: true,
     },
     {
       id: "#BN002",
@@ -59,7 +59,7 @@ export default function Row() {
       gender: "Nữ",
       phone: "0123456790",
       date: "02/01/2022",
-      status: "Đã hoàn thành",
+      status: true,
     },
     {
       id: "#BN002",
@@ -68,7 +68,7 @@ export default function Row() {
       gender: "Nữ",
       phone: "0123456790",
       date: "02/01/2022",
-      status: "Đã hoàn thành",
+      status: false,
     },
   ];
 
@@ -156,7 +156,7 @@ export default function Row() {
               color: "black",
             }}
           >
-            {patient.status}
+            {patient.status ? "Đã điều trị" : "Đang điều trị"}
           </Box>
           <Typography
             onClick={() => setSelectedPatient(patient)}

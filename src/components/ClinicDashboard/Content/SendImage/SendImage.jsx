@@ -64,6 +64,12 @@ export default function SendImage() {
     },
   ];
 
+  const filteredImages = retinalImages.filter((image) => {
+    if (status === "Tất cả") return true;
+    else if (status === "Chưa gửi") return !image.sent;
+    else if (status === "Đã gửi") return image.sent;
+  });
+
   const handleChange = () => {
     setOpen(!open);
   };
@@ -344,11 +350,12 @@ export default function SendImage() {
           <Box
             sx={{
               display: "flex",
-              justifyContent: "space-between",
+              justifyContent: "flex-start",
               flexWrap: "wrap",
+              gap: "2px",
             }}
           >
-            {retinalImages.map((image, index) => (
+            {filteredImages.map((image, index) => (
               <RetinalImage key={index} retinalImage={image} />
             ))}
           </Box>
