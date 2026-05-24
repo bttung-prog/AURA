@@ -32,6 +32,36 @@ export default function Statistic() {
       uploadDate: "27/12/2025",
       sent: false,
     },
+    {
+      id: 3,
+      patientId: "BN003",
+      patientName: "Nguyễn Văn C",
+      patientAge: 25,
+      patientGender: "Nữ",
+      imageSize: "3.61 MB",
+      uploadDate: "28/12/2025",
+      sent: true,
+    },
+    {
+      id: 4,
+      patientId: "BN004",
+      patientName: "Nguyễn Văn D",
+      patientAge: 30,
+      patientGender: "Nam",
+      imageSize: "4.61 MB",
+      uploadDate: "29/12/2025",
+      sent: false,
+    },
+    {
+      id: 5,
+      patientId: "BN005",
+      patientName: "Nguyễn Văn E",
+      patientAge: 35,
+      patientGender: "Nữ",
+      imageSize: "5.61 MB",
+      uploadDate: "30/12/2025",
+      sent: true,
+    },
   ];
 
   const handleChange = () => {
@@ -314,8 +344,8 @@ export default function Statistic() {
           <Box
             sx={{
               display: "flex",
+              justifyContent: "space-between",
               flexWrap: "wrap",
-              gap: "16px",
             }}
           >
             {retinalImages.map((image, index) => (
