@@ -5,7 +5,7 @@ import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 import Row from "./Row/Row";
 
-export default function Patient() {
+export default function PatientList() {
   return (
     <>
       <Helmet>

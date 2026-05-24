@@ -5,7 +5,7 @@ import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 import Row from "./Row/Row";
 
-export default function Patient() {
+export default function TrackImage() {
   return (
     <>
       <Helmet>
@@ -148,6 +148,15 @@ export default function Patient() {
               }}
             >
               Ngày tải
+            </Typography>
+            <Typography
+              sx={{
+                width: { xs: "100px", sm: "150px" },
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+                fontWeight: "bold",
+              }}
+            >
+              Ngày tạo
             </Typography>
             <Typography
               sx={{

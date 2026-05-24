@@ -58,8 +58,8 @@ export default function Navbar() {
     },
     {
       label: "ℹ️ Thông tin",
-      value: "clinic-info",
-      path: "/clinic/clinic-info",
+      value: "profile",
+      path: "/clinic/profile",
     },
   ];
 

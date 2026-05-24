@@ -8,6 +8,7 @@ import RiskStatistic from "./RiskStatistic/RiskStatistic";
 import ExportReport from "./ExportReport/ExportReport";
 import PatientReport from "./PatientReport/PatientReport";
 import TrackImage from "./TrackImage/TrackImage";
+import Profile from "./Profile/Profile";
 
 export default function Content() {
   return (
@@ -28,6 +29,7 @@ export default function Content() {
         <Route path="export-report" element={<ExportReport />} />
         <Route path="patient-report" element={<PatientReport />} />
         <Route path="track-image" element={<TrackImage />} />
+        <Route path="profile" element={<Profile />} />
       </Routes>
     </Box>
   );
