@@ -47,7 +47,7 @@ export default function Clinic() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          px: { xs: "0px", sm: "48px" },
+          px: { xs: "4px", sm: "48px" },
           py: "16px",
           gap: "16px",
         }}

@@ -21,7 +21,7 @@ export default function PatientManagement() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          px: { xs: "0px", sm: "48px" },
+          px: { xs: "4px", sm: "48px" },
           py: "16px",
           gap: "16px",
         }}
@@ -108,7 +108,7 @@ export default function PatientManagement() {
                 backgroundColor: "rgb(83, 82, 237)",
                 color: "#FFFFFF",
                 fontWeight: "bold",
-                px: "24px",
+                px: "8px",
                 py: "8px",
                 borderRadius: "8px",
                 boxShadow: "0 4px 6px rgba(83, 82, 237, 0.2)",
@@ -123,10 +123,12 @@ export default function PatientManagement() {
         </Box>
         <Box
           sx={{
+            width: "100%",
+            overflowX: "auto",
             flex: 1,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
+            alignItems: { xs: "flex-start", sm: "center" },
             color: "black",
           }}
         >
@@ -145,7 +147,7 @@ export default function PatientManagement() {
           >
             <Typography
               sx={{
-                width: { xs: "30px", md: "100px" },
+                width: { xs: "50px", md: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -154,7 +156,7 @@ export default function PatientManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", md: "150px" },
+                width: { xs: "100px", md: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -163,7 +165,7 @@ export default function PatientManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "20px", md: "100px" },
+                width: { xs: "40px", md: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -172,7 +174,7 @@ export default function PatientManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", md: "100px" },
+                width: { xs: "60px", md: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -181,7 +183,7 @@ export default function PatientManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "150px" },
+                width: { xs: "80px", md: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
                 overflow: "hidden",
@@ -193,7 +195,7 @@ export default function PatientManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "130px" },
+                width: { xs: "80px", md: "130px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -202,7 +204,7 @@ export default function PatientManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "150px" },
+                width: { xs: "90px", md: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
                 overflow: "hidden",
@@ -214,7 +216,7 @@ export default function PatientManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "100px" },
+                width: { xs: "70px", md: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}

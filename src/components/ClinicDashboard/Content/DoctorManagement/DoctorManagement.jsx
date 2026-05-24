@@ -21,7 +21,7 @@ export default function DoctorManagement() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          px: { xs: "0px", sm: "48px" },
+          px: { xs: "4px", sm: "48px" },
           py: "16px",
           gap: "16px",
         }}
@@ -123,10 +123,12 @@ export default function DoctorManagement() {
         </Box>
         <Box
           sx={{
+            width: "100%",
+            overflowX: "auto",
             flex: 1,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
+            alignItems: { xs: "flex-start", sm: "center" },
             color: "black",
           }}
         >
@@ -145,7 +147,7 @@ export default function DoctorManagement() {
           >
             <Typography
               sx={{
-                width: { xs: "30px", md: "100px" },
+                width: { xs: "50px", md: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -154,7 +156,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", md: "150px" },
+                width: { xs: "100px", md: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -163,7 +165,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "20px", md: "50px" },
+                width: { xs: "40px", md: "50px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -172,7 +174,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", md: "100px" },
+                width: { xs: "60px", md: "100px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -181,7 +183,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "150px" },
+                width: { xs: "90px", md: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -190,7 +192,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "170px" },
+                width: { xs: "150px", md: "170px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
                 overflow: "hidden",
@@ -202,7 +204,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "120px" },
+                width: { xs: "100px", md: "120px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
                 overflow: "hidden",
@@ -214,7 +216,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "150px" },
+                width: { xs: "90px", md: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -223,7 +225,7 @@ export default function DoctorManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", md: "90px" },
+                width: { xs: "70px", md: "90px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}

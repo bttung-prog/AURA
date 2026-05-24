@@ -2,11 +2,11 @@ import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 
-export default function Statistic() {
+export default function RiskStatistic() {
   return (
     <>
       <Helmet>
-        <title>Thống kê</title>
+        <title>Thống kê rủi ro</title>
       </Helmet>
       <Box
         sx={{

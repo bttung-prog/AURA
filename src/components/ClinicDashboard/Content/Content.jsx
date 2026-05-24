@@ -6,6 +6,7 @@ import PatientManagement from "./PatientManagement/PatientManagement";
 import SendImage from "./SendImage/SendImage";
 import RiskStatistic from "./RiskStatistic/RiskStatistic";
 import ExportReport from "./ExportReport/ExportReport";
+import PatientReport from "./PatientReport/PatientReport";
 
 export default function Content() {
   return (
@@ -24,6 +25,7 @@ export default function Content() {
         <Route path="send-image" element={<SendImage />} />
         <Route path="risk-statistic" element={<RiskStatistic />} />
         <Route path="export-report" element={<ExportReport />} />
+        <Route path="patient-report" element={<PatientReport />} />
       </Routes>
     </Box>
   );

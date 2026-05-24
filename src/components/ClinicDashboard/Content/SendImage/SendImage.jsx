@@ -7,7 +7,7 @@ import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import RetinalImage from "./RetinalImage/RetinalImage";
 
-export default function Statistic() {
+export default function SendImage() {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("Tất cả");
 

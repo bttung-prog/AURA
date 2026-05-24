@@ -121,7 +121,7 @@ export default function Row({ status }) {
             display: "flex",
             alignItems: "center",
             border: "0.5px solid #e0e0e0",
-            px: "24px",
+            px: { xs: "4px", sm: "24px" },
             "&:hover": {
               backgroundColor: "rgb(245, 246, 250)",
             },
@@ -129,7 +129,7 @@ export default function Row({ status }) {
         >
           <Typography
             sx={{
-              width: { xs: "50px", sm: "100px", md: "210px" },
+              width: { xs: "120px", sm: "210px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
               overflow: "hidden",
               textOverflow: "ellipsis",
@@ -140,7 +140,7 @@ export default function Row({ status }) {
           </Typography>
           <Typography
             sx={{
-              width: { xs: "30px", sm: "60px", md: "120px" },
+              width: { xs: "60px", sm: "120px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
             }}
           >
@@ -148,7 +148,7 @@ export default function Row({ status }) {
           </Typography>
           <Typography
             sx={{
-              width: { xs: "30px", sm: "60px", md: "120px" },
+              width: { xs: "70px", sm: "120px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
             }}
           >
@@ -156,7 +156,7 @@ export default function Row({ status }) {
           </Typography>
           <Typography
             sx={{
-              width: { xs: "60px", sm: "120px", md: "235px" },
+              width: { xs: "120px", sm: "235px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
               borderRadius: "24px",
               color: row.status ? "rgb(13, 148, 13)" : "rgb(240, 147, 43)",
@@ -166,7 +166,7 @@ export default function Row({ status }) {
           </Typography>
           <Typography
             sx={{
-              width: { xs: "50px", sm: "100px", md: "190px" },
+              width: { xs: "120px", sm: "190px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
             }}
           >
@@ -175,7 +175,7 @@ export default function Row({ status }) {
           <Typography
             onClick={() => setSelectedRow(row)}
             sx={{
-              width: { xs: "40px", sm: "80px", md: "150px" },
+              width: { xs: "70px", sm: "150px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
               color: "rgb(83, 82, 237)",
               "&:hover": {
