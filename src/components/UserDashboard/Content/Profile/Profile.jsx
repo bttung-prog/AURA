@@ -35,7 +35,7 @@ export default function Profile() {
           display: "flex",
           flexDirection: "column",
           alignItems: "center",
-          px: { xs: "0px", sm: "48px" },
+          px: { xs: "4px", sm: "48px" },
           py: "16px",
           gap: "16px",
         }}

@@ -39,7 +39,7 @@ export default function History() {
           flex: 1,
           display: "flex",
           flexDirection: "column",
-          px: { xs: "0px", sm: "48px" },
+          px: { xs: "4px", sm: "48px" },
           py: "16px",
           gap: "16px",
         }}
@@ -164,10 +164,12 @@ export default function History() {
         </Box>
         <Box
           sx={{
+            width: "100%",
+            overflowX: "auto",
             flex: 1,
             display: "flex",
             flexDirection: "column",
-            alignItems: "center",
+            alignItems: { xs: "flex-start", sm: "center" },
             color: "black",
           }}
         >
@@ -181,12 +183,12 @@ export default function History() {
               borderTopRightRadius: "8px",
               backgroundColor: "rgb(245, 246, 250)",
               color: "black",
-              px: "24px",
+              px: { xs: "4px", sm: "24px" },
             }}
           >
             <Typography
               sx={{
-                width: { xs: "50px", sm: "100px", md: "210px" },
+                width: { xs: "120px", sm: "210px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -195,7 +197,7 @@ export default function History() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", sm: "60px", md: "120px" },
+                width: { xs: "60px", sm: "120px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -204,7 +206,7 @@ export default function History() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "30px", sm: "60px", md: "120px" },
+                width: { xs: "70px", sm: "120px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -213,7 +215,7 @@ export default function History() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "60px", sm: "120px", md: "235px" },
+                width: { xs: "120px", sm: "235px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -222,7 +224,7 @@ export default function History() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "50px", sm: "100px", md: "190px" },
+                width: { xs: "120px", sm: "190px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
@@ -231,7 +233,7 @@ export default function History() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "40px", sm: "80px", md: "150px" },
+                width: { xs: "70px", sm: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
