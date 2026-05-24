@@ -167,7 +167,7 @@ export default function Body() {
 
   const handleClinicCodeError = (value) => {
     if (!value) {
-      setClinicCodeError("Vui lòng nhập mã giấy phép kinh doanh");
+      setClinicCodeError("Vui lòng nhập mã số thuế");
       return;
     }
 
@@ -655,27 +655,26 @@ export default function Body() {
                 borderRadius: "12px",
 
                 "& fieldset": {
-                  border: "2px solid #E0E0E0",
+                  border: "2px solid rgba(58, 226, 240, 0.5)",
                   transition: "all 0.3s ease",
                 },
 
                 "&:hover fieldset": {
-                  borderColor: "#bdbdbd",
+                  borderColor: "rgba(58, 226, 240, 0.8)",
                 },
 
                 "&.Mui-focused fieldset": {
-                  borderColor: "blue",
+                  borderColor: "rgba(58, 226, 240, 1)",
                 },
               },
 
               "& .MuiInputBase-input": {
                 height: "100%",
                 boxSizing: "border-box",
-                color: "black",
               },
 
               "& .MuiInputBase-input::placeholder": {
-                color: "#bdbdbd",
+                color: "rgba(255, 255, 255, 0.6)",
                 opacity: 1,
               },
             }}
@@ -702,15 +701,13 @@ export default function Body() {
               gap: "4px",
             }}
           >
-            <Typography sx={{ fontSize: AuthFontSize }}>
-              Giấy phép kinh doanh
-            </Typography>
+            <Typography sx={{ fontSize: AuthFontSize }}>Mã số thuế</Typography>
             <Typography color="error" sx={{ fontSize: AuthFontSize }}>
               *
             </Typography>
           </Box>
           <TextField
-            placeholder="Nhập mã giấy phép kinh doanh"
+            placeholder="Nhập mã số thuế"
             value={clinicCode}
             onChange={handleClinicCodeChange}
             sx={{
@@ -719,27 +716,26 @@ export default function Body() {
                 borderRadius: "12px",
 
                 "& fieldset": {
-                  border: "2px solid #E0E0E0",
+                  border: "2px solid rgba(58, 226, 240, 0.5)",
                   transition: "all 0.3s ease",
                 },
 
                 "&:hover fieldset": {
-                  borderColor: "#bdbdbd",
+                  borderColor: "rgba(58, 226, 240, 0.8)",
                 },
 
                 "&.Mui-focused fieldset": {
-                  borderColor: "blue",
+                  borderColor: "rgba(58, 226, 240, 1)",
                 },
               },
 
               "& .MuiInputBase-input": {
                 height: "100%",
                 boxSizing: "border-box",
-                color: "black",
               },
 
               "& .MuiInputBase-input::placeholder": {
-                color: "#bdbdbd",
+                color: "rgba(255, 255, 255, 0.6)",
                 opacity: 1,
               },
             }}
