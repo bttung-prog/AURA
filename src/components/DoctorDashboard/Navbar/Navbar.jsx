@@ -23,8 +23,8 @@ export default function Navbar() {
     },
     {
       label: "👥 Bệnh nhân",
-      value: "patients",
-      path: "/doctor/patients",
+      value: "patient-list",
+      path: "/doctor/patient-list",
     },
     {
       label: "🏥 Bệnh án",

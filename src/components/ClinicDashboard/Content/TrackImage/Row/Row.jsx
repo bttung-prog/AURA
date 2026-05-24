@@ -11,15 +11,17 @@ export default function Row() {
       id: "#HA001",
       fileName: "Phân tích võng mạc",
       patientName: "Nguyễn Văn A",
-      uploadDate: "24/5/2026",
+      uploadDate: "24/3/2026",
+      createDate: "24/5/2026",
       status: true,
     },
     {
       id: "#HA002",
       fileName: "Phân tích võng mạc",
       patientName: "Trần Thị B",
-      uploadDate: "24/5/2026",
-      status: false,
+      uploadDate: "24/3/2026",
+      createDate: "24/5/2026",
+      status: true,
     },
   ];
 
@@ -79,6 +81,15 @@ export default function Row() {
             }}
           >
             {image.uploadDate}
+          </Typography>
+          <Typography
+            sx={{
+              width: { xs: "60px", sm: "150px" },
+              fontSize: { xs: "12px", sm: "14px", md: "16px" },
+              borderRadius: "24px",
+            }}
+          >
+            {image.createDate}
           </Typography>
           <Box
             sx={{

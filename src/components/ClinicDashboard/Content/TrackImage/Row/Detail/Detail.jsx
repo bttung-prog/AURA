@@ -320,48 +320,59 @@ export default function Detail({ image, setSelectedImage }) {
         </Box>
         <Box
           sx={{
+            width: "50%",
             display: "flex",
-            flexDirection: "row",
+            flexDirection: "column",
             gap: "8px",
           }}
         >
-          <Box
+          <Typography
             sx={{
-              width: "50%",
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
+              fontWeight: "bold",
+              fontSize: { xs: "14px", sm: "16px" },
+              color: "black",
             }}
           >
-            <Typography
-              sx={{
-                fontWeight: "bold",
-                fontSize: { xs: "14px", sm: "16px" },
+            Ngày tạo
+          </Typography>
+          <TextField
+            value={image.createDate}
+            slotProps={{
+              input: {
+                readOnly: true,
+              },
+            }}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                height: "52px",
+                borderRadius: "12px",
+
+                "& fieldset": {
+                  border: "2px solid #E0E0E0",
+                  transition: "all 0.3s ease",
+                },
+
+                "&:hover fieldset": {
+                  borderColor: "#bdbdbd",
+                },
+
+                "&.Mui-focused fieldset": {
+                  borderColor: "blue",
+                },
+              },
+
+              "& .MuiInputBase-input": {
+                height: "100%",
+                boxSizing: "border-box",
                 color: "black",
-              }}
-            >
-              Trạng thái
-            </Typography>
-            <Box
-              sx={{
-                width: { xs: "90px", sm: "150px" },
-                display: "flex",
-              }}
-            >
-              <Typography
-                sx={{
-                  fontSize: { xs: "12px", sm: "14px", md: "16px" },
-                  color: "white",
-                  backgroundColor:
-                    image.status === true ? "#10b981" : "#f59e0b",
-                  px: { xs: "4px", sm: "12px" },
-                  borderRadius: "24px",
-                }}
-              >
-                {image.status ? "Đã xử lý" : "Đang xử lý"}
-              </Typography>
-            </Box>
-          </Box>
+              },
+
+              "& .MuiInputBase-input::placeholder": {
+                color: "#bdbdbd",
+                opacity: 1,
+              },
+            }}
+          />
         </Box>
       </Box>
     </Box>
