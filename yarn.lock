@@ -528,10 +528,10 @@
     prop-types "^15.8.1"
     react-is "^19.2.3"
 
-"@mui/x-date-pickers@^9.0.4":
-  version "9.2.0"
-  resolved "https://registry.npmjs.org/@mui/x-date-pickers/-/x-date-pickers-9.2.0.tgz#c4d3503104879b5919a118257d037c72d1db4b11"
-  integrity sha512-4GMal3xvHSKs+Ajv1PwbakWas79DDh6KlsSr9sjJhSINaST6dAPsIQblX5mSOmR7c4Du1Aemhqeiwo3L0CwNzQ==
+"@mui/x-date-pickers@^9.3.0":
+  version "9.3.0"
+  resolved "https://registry.npmjs.org/@mui/x-date-pickers/-/x-date-pickers-9.3.0.tgz#186dd7c00f1a824684be89bcbf957547a4860743"
+  integrity sha512-Kg9mEZA+nHKi55DsbzVVMUhURQU6MQXtAEKjgyMqyaq1PMZ8Nr72KszqGhZZNmVkyM91wcq/icYgRVzYa65Gow==
   dependencies:
     "@babel/runtime" "^7.29.2"
     "@mui/utils" "9.0.1"

@@ -37,9 +37,9 @@ export default function Navbar() {
       path: "/clinic/send-image",
     },
     {
-      label: "📋 Báo cáo bệnh án",
-      value: "patient-reports",
-      path: "/clinic/patient-reports",
+      label: "📋 Báo cáo bệnh nhân",
+      value: "patient-report",
+      path: "/clinic/patient-report",
     },
     {
       label: "📈 Thống kê rủi ro",
@@ -48,8 +48,8 @@ export default function Navbar() {
     },
     {
       label: "💾 Xuất báo cáo",
-      value: "export-reports",
-      path: "/clinic/export-reports",
+      value: "export-report",
+      path: "/clinic/export-report",
     },
     {
       label: "🔍 Theo dõi ảnh",
