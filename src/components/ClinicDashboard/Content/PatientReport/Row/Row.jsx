@@ -156,7 +156,7 @@ export default function Row() {
                 },
               }}
             >
-              Xem
+              Chi tiết
             </Typography>
           </Box>
         ))}

@@ -152,10 +152,10 @@ export default function Row() {
             sx={{
               width: { xs: "90px", md: "150px" },
               fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              color: doctor.status ? "#daa90aff" : "green",
+              color: doctor.status ? "green" : "#daa90aff",
             }}
           >
-            {doctor.status ? "Chưa xác thực" : "Đã xác thực"}
+            {doctor.status ? "Đã xác thực" : "Chưa xác thực"}
           </Typography>
           <Typography
             onClick={() => setSelectedDoctor(doctor)}
