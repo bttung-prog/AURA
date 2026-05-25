@@ -28,6 +28,44 @@ export default function PatientReport() {
     return () => document.removeEventListener("mousedown", handleClose);
   }, []);
 
+  const reports = [
+    {
+      reportID: "#BC001",
+      patientName: "Nguyễn Văn A",
+      date: "01/01/2022",
+      riskLevel: "Thấp",
+      doctorName: "BS. Nguyễn Văn B",
+    },
+    {
+      reportID: "#BC002",
+      patientName: "Nguyễn Văn B",
+      date: "02/01/2022",
+      riskLevel: "Trung bình",
+      doctorName: "BS. Nguyễn Văn C",
+    },
+    {
+      reportID: "#BC003",
+      patientName: "Nguyễn Văn C",
+      date: "03/01/2022",
+      riskLevel: "Cao",
+      doctorName: "BS. Nguyễn Văn D",
+    },
+    {
+      reportID: "#BC004",
+      patientName: "Nguyễn Văn D",
+      date: "04/01/2022",
+      riskLevel: "Thấp",
+      doctorName: "BS. Nguyễn Văn E",
+    },
+    {
+      reportID: "#BC005",
+      patientName: "Nguyễn Văn E",
+      date: "05/01/2022",
+      riskLevel: "Trung bình",
+      doctorName: "BS. Nguyễn Văn F",
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -265,7 +303,9 @@ export default function PatientReport() {
               Hành động
             </Typography>
           </Box>
-          <Row />
+          {reports.map((report, index) => (
+            <Row key={index} report={report} />
+          ))}
         </Box>
       </Box>
     </>

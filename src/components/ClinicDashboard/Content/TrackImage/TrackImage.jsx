@@ -6,6 +6,25 @@ import InputAdornment from "@mui/material/InputAdornment";
 import Row from "./Row/Row";
 
 export default function TrackImage() {
+  const images = [
+    {
+      id: "#HA001",
+      fileName: "Phân tích võng mạc",
+      patientName: "Nguyễn Văn A",
+      uploadDate: "24/3/2026",
+      createDate: "24/5/2026",
+      status: true,
+    },
+    {
+      id: "#HA002",
+      fileName: "Phân tích võng mạc",
+      patientName: "Trần Thị B",
+      uploadDate: "24/3/2026",
+      createDate: "24/5/2026",
+      status: true,
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -177,7 +196,9 @@ export default function TrackImage() {
               Hành động
             </Typography>
           </Box>
-          <Row />
+          {images.map((image, index) => (
+            <Row key={index} image={image} />
+          ))}
         </Box>
       </Box>
     </>

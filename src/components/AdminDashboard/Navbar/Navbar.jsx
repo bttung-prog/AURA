@@ -27,7 +27,7 @@ export default function Navbar() {
       path: "/admin/account-management",
     },
     {
-      label: "📦 Gói khám",
+      label: "📦 Quản lý gói khám",
       value: "packages",
       path: "/admin/packages",
     },

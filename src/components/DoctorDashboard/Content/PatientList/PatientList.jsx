@@ -6,6 +6,72 @@ import InputAdornment from "@mui/material/InputAdornment";
 import Row from "./Row/Row";
 
 export default function PatientList() {
+  const patients = [
+    {
+      id: "#BN001",
+      name: "Nguyễn Văn A",
+      age: "25",
+      gender: "Nam",
+      phone: "0123456789",
+      date: "01/01/2022",
+      status: false,
+    },
+    {
+      id: "#BN002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      date: "02/01/2022",
+      status: true,
+    },
+    {
+      id: "#BN002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      date: "02/01/2022",
+      status: true,
+    },
+    {
+      id: "#BN002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      date: "02/01/2022",
+      status: true,
+    },
+    {
+      id: "#BN002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      date: "02/01/2022",
+      status: true,
+    },
+    {
+      id: "#BN002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      date: "02/01/2022",
+      status: true,
+    },
+    {
+      id: "#BN002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      date: "02/01/2022",
+      status: false,
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -186,7 +252,9 @@ export default function PatientList() {
               Hành động
             </Typography>
           </Box>
-          <Row />
+          {patients.map((patient, index) => (
+            <Row key={index} patient={patient} />
+          ))}
         </Box>
       </Box>
     </>

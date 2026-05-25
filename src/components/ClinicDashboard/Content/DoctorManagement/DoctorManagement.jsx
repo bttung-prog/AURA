@@ -11,6 +11,59 @@ import AddDoctor from "./AddDoctor/AddDoctor";
 export default function DoctorManagement() {
   const [addDoctor, setAddDoctor] = useState(false);
 
+  const doctors = [
+    {
+      id: "#BS001",
+      name: "Nguyễn Văn A",
+      age: "25",
+      gender: "Nam",
+      phone: "0123456789",
+      certification: "0123456789",
+      experience: "Kinh nghiệm 1",
+      status: true,
+    },
+    {
+      id: "#BS002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      certification: "0123456789",
+      experience: "Kinh nghiệm 2",
+      status: false,
+    },
+    {
+      id: "#BS003",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      certification: "0123456789",
+      experience: "Kinh nghiệm 3",
+      status: true,
+    },
+    {
+      id: "#BS004",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      certification: "0123456789",
+      experience: "Kinh nghiệm 4",
+      status: false,
+    },
+    {
+      id: "#BS005",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      phone: "0123456790",
+      certification: "0123456789",
+      experience: "Kinh nghiệm 5",
+      status: true,
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -233,7 +286,9 @@ export default function DoctorManagement() {
               Hành động
             </Typography>
           </Box>
-          <Row />
+          {doctors.map((doctor, index) => (
+            <Row key={index} doctor={doctor} />
+          ))}
         </Box>
       </Box>
       {addDoctor && <AddDoctor setAddDoctor={setAddDoctor} />}

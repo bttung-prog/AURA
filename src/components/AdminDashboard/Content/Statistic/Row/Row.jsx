@@ -3,113 +3,73 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Detail from "./Detail/Detail";
 
-export default function Row() {
+export default function Row({ account }) {
   const [selectedAccount, setSelectedAccount] = useState(null);
-
-  const account = [
-    {
-      email: "nguyentuan1@gmail.com",
-      name: "Nguyễn Tuấn",
-      role: "Người dùng",
-      createdAt: "01/01/2026",
-      isVerify: true,
-      isLock: false,
-      reason: "-",
-    },
-    {
-      email: "nguyentuan2@gmail.com",
-      name: "Nguyễn Trung",
-      role: "Bác sĩ",
-      createdAt: "02/01/2026",
-      isVerify: false,
-      isLock: false,
-      reason: "-",
-    },
-    {
-      email: "nguyentuan3@gmail.com",
-      name: "Nguyễn Văn Nam",
-      role: "Phòng khám",
-      createdAt: "03/01/2026",
-      isVerify: true,
-      isLock: true,
-      reason: "hacker",
-    },
-  ];
 
   return (
     <>
       <Box
         sx={{
+          height: "55px",
           display: "flex",
-          flexDirection: "column",
+          alignItems: "center",
+          border: "0.5px solid #e0e0e0",
+          px: { xs: "4px", sm: "24px" },
+          "&:hover": {
+            backgroundColor: "rgb(245, 246, 250)",
+          },
         }}
       >
-        {account.map((account, index) => (
-          <Box
-            key={index}
-            sx={{
-              height: "55px",
-              display: "flex",
-              alignItems: "center",
-              border: "0.5px solid #e0e0e0",
-              px: { xs: "4px", sm: "24px" },
-              "&:hover": {
-                backgroundColor: "rgb(245, 246, 250)",
-              },
-            }}
-          >
-            <Typography
-              sx={{
-                width: { xs: "70px", md: "250px" },
-                fontSize: { xs: "12px", sm: "14px", md: "16px" },
-                overflow: "hidden",
-                textOverflow: "ellipsis",
-                whiteSpace: "nowrap",
-              }}
-            >
-              {account.email}
-            </Typography>
-            <Typography
-              sx={{
-                width: { xs: "60px", md: "180px" },
-                fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              }}
-            >
-              {account.role}
-            </Typography>
-            <Typography
-              sx={{
-                width: { xs: "100px", md: "200px" },
-                fontSize: { xs: "12px", sm: "14px", md: "16px" },
-              }}
-            >
-              {account.createdAt}
-            </Typography>
-            <Typography
-              sx={{
-                width: { xs: "90px", md: "150px" },
-                fontSize: { xs: "12px", sm: "14px", md: "16px" },
-                color: account.isVerify ? "green" : "#daa90aff",
-              }}
-            >
-              {account.isVerify ? "Đã xác thực" : "Chưa xác thực"}
-            </Typography>
-            <Typography
-              onClick={() => setSelectedAccount(account)}
-              sx={{
-                width: { xs: "70px", md: "120px" },
-                fontSize: { xs: "12px", sm: "14px", md: "16px" },
-                color: "rgb(83, 82, 237)",
-                "&:hover": {
-                  color: "rgb(72, 52, 212)",
-                  cursor: "pointer",
-                },
-              }}
-            >
-              Chi tiết
-            </Typography>
-          </Box>
-        ))}
+        <Typography
+          sx={{
+            width: { xs: "150px", md: "250px" },
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            overflow: "hidden",
+            textOverflow: "ellipsis",
+            whiteSpace: "nowrap",
+          }}
+        >
+          {account.email}
+        </Typography>
+        <Typography
+          sx={{
+            width: { xs: "80px", md: "180px" },
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+          }}
+        >
+          {account.role}
+        </Typography>
+        <Typography
+          sx={{
+            width: { xs: "100px", md: "200px" },
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+          }}
+        >
+          {account.createdAt}
+        </Typography>
+        <Typography
+          sx={{
+            width: { xs: "90px", md: "150px" },
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            color: account.isVerify ? "green" : "#daa90aff",
+          }}
+        >
+          {account.isVerify ? "Đã xác thực" : "Chưa xác thực"}
+        </Typography>
+        <Typography
+          onClick={() => setSelectedAccount(account)}
+          sx={{
+            width: { xs: "70px", md: "120px" },
+            fontSize: { xs: "12px", sm: "14px", md: "16px" },
+            color: "rgb(83, 82, 237)",
+            "&:hover": {
+              color: "rgb(72, 52, 212)",
+              cursor: "pointer",
+            },
+          }}
+        >
+          Chi tiết
+        </Typography>
       </Box>
       {selectedAccount && (
         <Detail
