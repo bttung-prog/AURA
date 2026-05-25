@@ -4,9 +4,11 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import Reason from "./Reason/Reason";
+import UnlockConfirm from "./UnlockConfirm/UnlockConfirm";
 
 export default function Detail({ account, setSelectedAccount }) {
   const [openReason, setOpenReason] = useState(false);
+  const [openUnlock, setOpenUnlock] = useState(false);
 
   return (
     <>
@@ -459,7 +461,7 @@ export default function Detail({ account, setSelectedAccount }) {
               {account.isVerify ? "✅ Đã xác thực" : "Phê duyệt"}
             </Button>
             <Button
-              onClick={account.isLock ? undefined : () => setOpenReason(true)}
+              onClick={account.isLock ? () => setOpenUnlock(true) : () => setOpenReason(true)}
               variant="contained"
               size="medium"
               sx={{
@@ -475,6 +477,9 @@ export default function Detail({ account, setSelectedAccount }) {
       </Box>
       {openReason && (
         <Reason openReason={openReason} setOpenReason={setOpenReason} />
+      )}
+      {openUnlock && (
+        <UnlockConfirm setOpenUnlock={setOpenUnlock} />
       )}
     </>
   );
