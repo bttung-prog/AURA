@@ -11,6 +11,36 @@ import AddPatient from "./AddPatient/AddPatient";
 export default function PatientManagement() {
   const [addPatient, setAddPatient] = useState(false);
 
+  const patients = [
+    {
+      id: "#BN001",
+      name: "Nguyễn Văn A",
+      age: "25",
+      gender: "Nam",
+      dateOfBirth: "01/01/2000",
+      phone: "0123456789",
+      imageCount: 10,
+    },
+    {
+      id: "#BN002",
+      name: "Trần Thị B",
+      age: "26",
+      gender: "Nữ",
+      dateOfBirth: "01/01/2000",
+      phone: "0123456790",
+      imageCount: 11,
+    },
+    {
+      id: "#BN003",
+      name: "Trần Thị C",
+      age: "27",
+      gender: "Nữ",
+      dateOfBirth: "01/01/2000",
+      phone: "0123456791",
+      imageCount: 12,
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -224,7 +254,9 @@ export default function PatientManagement() {
               Hành động
             </Typography>
           </Box>
-          <Row />
+          {patients.map((patient, index) => (
+            <Row patient={patient} key={index} />
+          ))}
         </Box>
       </Box>
       {addPatient && <AddPatient setAddPatient={setAddPatient} />}

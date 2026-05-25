@@ -5,6 +5,19 @@ import Button from "@mui/material/Button";
 import Row from "./Row/Row";
 
 export default function MedicalRecord() {
+  const records = [
+    {
+      recordID: "#BA001",
+      patientID: "#BN001",
+      name: "Nguyễn Văn A",
+      age: "25",
+      gender: "Nam",
+      date: "01/01/2022",
+      description: "-",
+      status: "Đã phân tích",
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -160,7 +173,9 @@ export default function MedicalRecord() {
               Hành động
             </Typography>
           </Box>
-          <Row />
+          {records.map((record, index) => (
+            <Row key={index} record={record} />
+          ))}
         </Box>
       </Box>
     </>

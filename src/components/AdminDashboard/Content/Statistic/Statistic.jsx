@@ -4,6 +4,36 @@ import Typography from "@mui/material/Typography";
 import Row from "./Row/Row";
 
 export default function Statistic() {
+  const accounts = [
+    {
+      email: "nguyentuan1@gmail.com",
+      name: "Nguyễn Tuấn",
+      role: "Người dùng",
+      createdAt: "01/01/2026",
+      isVerify: true,
+      isLock: false,
+      reason: "-",
+    },
+    {
+      email: "nguyentuan2@gmail.com",
+      name: "Nguyễn Trung",
+      role: "Bác sĩ",
+      createdAt: "02/01/2026",
+      isVerify: false,
+      isLock: false,
+      reason: "-",
+    },
+    {
+      email: "nguyentuan3@gmail.com",
+      name: "Nguyễn Văn Nam",
+      role: "Phòng khám",
+      createdAt: "03/01/2026",
+      isVerify: true,
+      isLock: true,
+      reason: "hacker",
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -243,7 +273,7 @@ export default function Statistic() {
             >
               <Typography
                 sx={{
-                  width: { xs: "70px", sm: "250px" },
+                  width: { xs: "150px", sm: "250px" },
                   fontSize: { xs: "12px", sm: "14px", md: "16px" },
                   fontWeight: "bold",
                 }}
@@ -252,7 +282,7 @@ export default function Statistic() {
               </Typography>
               <Typography
                 sx={{
-                  width: { xs: "60px", sm: "180px" },
+                  width: { xs: "80px", sm: "180px" },
                   fontSize: { xs: "12px", sm: "14px", md: "16px" },
                   fontWeight: "bold",
                 }}
@@ -287,7 +317,9 @@ export default function Statistic() {
                 Hành động
               </Typography>
             </Box>
-            <Row />
+            {accounts.map((account, index) => (
+              <Row key={index} account={account} />
+            ))}
           </Box>
         </Box>
       </Box>

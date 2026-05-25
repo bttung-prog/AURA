@@ -6,6 +6,39 @@ import InputAdornment from "@mui/material/InputAdornment";
 import Row from "./Row/Row";
 
 export default function AccountManagement() {
+  const accounts = [
+    {
+      id: "1",
+      email: "nguyentuan1@gmail.com",
+      name: "Nguyễn Tuấn",
+      role: "Người dùng",
+      createdAt: "01/01/2026",
+      isVerify: true,
+      isLock: false,
+      reason: "-",
+    },
+    {
+      id: "2",
+      email: "nguyentuan2@gmail.com",
+      name: "Nguyễn Trung",
+      role: "Bác sĩ",
+      createdAt: "02/01/2026",
+      isVerify: false,
+      isLock: false,
+      reason: "-",
+    },
+    {
+      id: "3",
+      email: "nguyentuan3@gmail.com",
+      name: "Nguyễn Văn Nam",
+      role: "Phòng khám",
+      createdAt: "03/01/2026",
+      isVerify: true,
+      isLock: true,
+      reason: "hacker",
+    },
+  ];
+
   return (
     <>
       <Helmet>
@@ -177,7 +210,9 @@ export default function AccountManagement() {
               Hành động
             </Typography>
           </Box>
-          <Row />
+          {accounts.map((account, index) => (
+            <Row key={index} account={account} />
+          ))}
         </Box>
       </Box>
     </>

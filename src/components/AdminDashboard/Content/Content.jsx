@@ -2,6 +2,7 @@ import { Routes, Route, Navigate } from "react-router-dom";
 import Box from "@mui/material/Box";
 import Statistic from "./Statistic/Statistic";
 import AccountManagement from "./AccountManagement/AccountManagement";
+import Packages from "./Packages/Packages";
 
 export default function Content() {
   return (
@@ -16,6 +17,7 @@ export default function Content() {
         <Route path="*" element={<Navigate to="statistics" replace />} />
         <Route path="statistics" element={<Statistic />} />
         <Route path="account-management" element={<AccountManagement />} />
+        <Route path="packages" element={<Packages />} />
       </Routes>
     </Box>
   );
