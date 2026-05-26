@@ -26,6 +26,7 @@ export default function AccountManagement() {
       isVerify: false,
       isLock: false,
       reason: "-",
+      certificate: "8382817",
     },
     {
       id: "3",
@@ -36,6 +37,7 @@ export default function AccountManagement() {
       isVerify: true,
       isLock: true,
       reason: "hacker",
+      certificate: "73829101",
     },
   ];
 
@@ -175,12 +177,12 @@ export default function AccountManagement() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "60px", sm: "120px" },
+                width: { xs: "60px", sm: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
             >
-              Vai Trò
+              Loại tài khoản
             </Typography>
             <Typography
               sx={{

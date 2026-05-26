@@ -14,6 +14,10 @@ export default function TrackImage() {
       uploadDate: "24/3/2026",
       createDate: "24/5/2026",
       status: true,
+      riskLevel: "Cao",
+      confidence: "95.0%",
+      detailedAnalysis:
+        "Có dấu hiệu phù nề võng mạc. Cần theo dõi thêm để đánh giá tình trạng.",
     },
     {
       id: "#HA002",
@@ -22,6 +26,18 @@ export default function TrackImage() {
       uploadDate: "24/3/2026",
       createDate: "24/5/2026",
       status: true,
+      riskLevel: "Thấp",
+      confidence: "90.0%",
+      detailedAnalysis:
+        "Có dấu hiệu phù nề võng mạc. Cần theo dõi thêm để đánh giá tình trạng.",
+    },
+    {
+      id: "#HA003",
+      fileName: "Phân tích võng mạc",
+      patientName: "Trần Thị B",
+      uploadDate: "24/3/2026",
+      createDate: "24/5/2026",
+      status: false,
     },
   ];
 
@@ -175,7 +191,7 @@ export default function TrackImage() {
                 fontWeight: "bold",
               }}
             >
-              Ngày tạo
+              Ngày gửi
             </Typography>
             <Typography
               sx={{
