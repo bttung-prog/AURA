@@ -3,6 +3,8 @@ import Box from "@mui/material/Box";
 import Statistic from "./Statistic/Statistic";
 import AccountManagement from "./AccountManagement/AccountManagement";
 import Packages from "./Packages/Packages";
+import Verification from "./Verification/Verification";
+import ImageManagement from "./ImageManagement/ImageManagement";
 
 export default function Content() {
   return (
@@ -18,6 +20,8 @@ export default function Content() {
         <Route path="statistics" element={<Statistic />} />
         <Route path="account-management" element={<AccountManagement />} />
         <Route path="packages" element={<Packages />} />
+        <Route path="verification" element={<Verification />} />
+        <Route path="image-management" element={<ImageManagement />} />
       </Routes>
     </Box>
   );

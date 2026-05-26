@@ -435,6 +435,121 @@ export default function Detail({ account, setSelectedAccount }) {
               />
             </Box>
           </Box>
+          {account.role === "Bác sĩ" && (
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontWeight: "bold",
+                  fontSize: { xs: "14px", sm: "16px" },
+                  color: "black",
+                }}
+              >
+                Số chứng chỉ hành nghề
+              </Typography>
+              <TextField
+                value={account.certificate}
+                slotProps={{
+                  input: {
+                    readOnly: true,
+                  },
+                }}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    height: "52px",
+                    borderRadius: "12px",
+
+                    "& fieldset": {
+                      border: "2px solid #E0E0E0",
+                      transition: "all 0.3s ease",
+                    },
+
+                    "&:hover fieldset": {
+                      borderColor: "#bdbdbd",
+                    },
+
+                    "&.Mui-focused fieldset": {
+                      borderColor: "blue",
+                    },
+                  },
+
+                  "& .MuiInputBase-input": {
+                    height: "100%",
+                    boxSizing: "border-box",
+                    color: "black",
+                  },
+
+                  "& .MuiInputBase-input::placeholder": {
+                    color: "#bdbdbd",
+                    opacity: 1,
+                  },
+                }}
+              />
+            </Box>
+          )}
+
+          {account.role === "Phòng khám" && (
+            <Box
+              sx={{
+                display: "flex",
+                flexDirection: "column",
+                gap: "8px",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontWeight: "bold",
+                  fontSize: { xs: "14px", sm: "16px" },
+                  color: "black",
+                }}
+              >
+                Số giấy phép kinh doanh
+              </Typography>
+              <TextField
+                value={account.certificate}
+                slotProps={{
+                  input: {
+                    readOnly: true,
+                  },
+                }}
+                sx={{
+                  "& .MuiOutlinedInput-root": {
+                    height: "52px",
+                    borderRadius: "12px",
+
+                    "& fieldset": {
+                      border: "2px solid #E0E0E0",
+                      transition: "all 0.3s ease",
+                    },
+
+                    "&:hover fieldset": {
+                      borderColor: "#bdbdbd",
+                    },
+
+                    "&.Mui-focused fieldset": {
+                      borderColor: "blue",
+                    },
+                  },
+
+                  "& .MuiInputBase-input": {
+                    height: "100%",
+                    boxSizing: "border-box",
+                    color: "black",
+                  },
+
+                  "& .MuiInputBase-input::placeholder": {
+                    color: "#bdbdbd",
+                    opacity: 1,
+                  },
+                }}
+              />
+            </Box>
+          )}
           <Box
             sx={{
               height: "40px",
@@ -458,10 +573,14 @@ export default function Detail({ account, setSelectedAccount }) {
                 },
               }}
             >
-              {account.isVerify ? "✅ Đã xác thực" : "Phê duyệt"}
+              {account.isVerify ? "✅ Đã xác thực" : "Xác thực"}
             </Button>
             <Button
-              onClick={account.isLock ? () => setOpenUnlock(true) : () => setOpenReason(true)}
+              onClick={
+                account.isLock
+                  ? () => setOpenUnlock(true)
+                  : () => setOpenReason(true)
+              }
               variant="contained"
               size="medium"
               sx={{
@@ -478,9 +597,7 @@ export default function Detail({ account, setSelectedAccount }) {
       {openReason && (
         <Reason openReason={openReason} setOpenReason={setOpenReason} />
       )}
-      {openUnlock && (
-        <UnlockConfirm setOpenUnlock={setOpenUnlock} />
-      )}
+      {openUnlock && <UnlockConfirm setOpenUnlock={setOpenUnlock} />}
     </>
   );
 }

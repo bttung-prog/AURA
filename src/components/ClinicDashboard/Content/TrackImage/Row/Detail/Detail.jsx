@@ -374,6 +374,62 @@ export default function Detail({ image, setSelectedImage }) {
             }}
           />
         </Box>
+        {image.status === true && (
+          <Box
+            sx={{
+              display: "flex",
+              flexDirection: "column",
+              gap: "12px",
+              backgroundColor: "#f4f9fd",
+              border: "1px solid #d0e3f5",
+              borderRadius: "8px",
+              p: "16px",
+              mt: "4px",
+            }}
+          >
+            <Typography
+              sx={{
+                fontWeight: "bold",
+                fontSize: "18px",
+                color: "#004ba0",
+                display: "flex",
+                alignItems: "center",
+                gap: "8px",
+                mb: "4px",
+              }}
+            >
+              📊 Kết Quả Phân Tích AI
+            </Typography>
+            <Box>
+              <Typography sx={{ fontSize: "14px", color: "#666", mb: "4px" }}>
+                Mức Độ Rủi Ro
+              </Typography>
+              <Typography
+                sx={{ fontWeight: "bold", fontSize: "16px", color: "#222" }}
+              >
+                {image.riskLevel}
+              </Typography>
+            </Box>
+            <Box>
+              <Typography sx={{ fontSize: "14px", color: "#666", mb: "4px" }}>
+                Độ Tin Cậy
+              </Typography>
+              <Typography
+                sx={{ fontWeight: "bold", fontSize: "16px", color: "#222" }}
+              >
+                {image.confidence}
+              </Typography>
+            </Box>
+            <Box>
+              <Typography sx={{ fontSize: "14px", color: "#666", mb: "4px" }}>
+                Phân Tích Chi Tiết
+              </Typography>
+              <Typography sx={{ fontSize: "16px", color: "#222" }}>
+                {image.detailedAnalysis}
+              </Typography>
+            </Box>
+          </Box>
+        )}
       </Box>
     </Box>
   );

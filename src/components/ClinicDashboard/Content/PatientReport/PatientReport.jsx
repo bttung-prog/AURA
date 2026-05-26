@@ -66,6 +66,13 @@ export default function PatientReport() {
     },
   ];
 
+  const filteredReports = reports.filter((report) => {
+    if (status === "Tất cả") {
+      return true;
+    }
+    return report.riskLevel === status;
+  });
+
   return (
     <>
       <Helmet>
@@ -303,7 +310,7 @@ export default function PatientReport() {
               Hành động
             </Typography>
           </Box>
-          {reports.map((report, index) => (
+          {filteredReports.map((report, index) => (
             <Row key={index} report={report} />
           ))}
         </Box>

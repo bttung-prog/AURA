@@ -55,7 +55,7 @@ export default function Row({ account }) {
         </Typography>
         <Typography
           sx={{
-            width: { xs: "60px", md: "120px" },
+            width: { xs: "60px", md: "150px" },
             fontSize: { xs: "12px", sm: "14px", md: "16px" },
           }}
         >
