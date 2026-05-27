@@ -75,7 +75,7 @@ export default function PatientList() {
   return (
     <>
       <Helmet>
-        <title>Danh sách bệnh nhân</title>
+        <title>Danh sách bệnh nhân phụ trách</title>
       </Helmet>
       <Box
         sx={{
@@ -103,7 +103,7 @@ export default function PatientList() {
               fontWeight: "bold",
             }}
           >
-            Danh sách bệnh nhân
+            Danh sách bệnh nhân phụ trách
           </Typography>
           <TextField
             id="search-task"

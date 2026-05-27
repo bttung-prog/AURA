@@ -55,25 +55,53 @@ export default function Row({ verificationAccount }) {
         >
           {verificationAccount.date}
         </Typography>
-        <ButtonBase
+        <Box
           sx={{
-            width: { xs: "70px", md: "100px" },
-            height: "32px",
+            width: { xs: "150px", md: "200px" },
             display: "flex",
-            justifyContent: "flex-start",
-            borderRadius: "4px",
-            backgroundColor: "#047b42",
+            justifyContent: "center",
+            gap: "8px",
           }}
         >
-          <Typography
+          <ButtonBase
             sx={{
-              color: "white",
-              fontSize: { xs: "12px", sm: "14px", md: "16px" },
+              width: "100%",
+              height: "32px",
+              display: "flex",
+              justifyContent: "center",
+              borderRadius: "4px",
+              backgroundColor: "#047b42",
             }}
           >
-            ✅ Xác thực
-          </Typography>
-        </ButtonBase>
+            <Typography
+              sx={{
+                color: "white",
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+              }}
+            >
+              ✅ Xác thực
+            </Typography>
+          </ButtonBase>
+          <ButtonBase
+            sx={{
+              width: "100%",
+              height: "32px",
+              display: "flex",
+              justifyContent: "center",
+              borderRadius: "4px",
+              backgroundColor: "#c63428",
+            }}
+          >
+            <Typography
+              sx={{
+                color: "white",
+                fontSize: { xs: "12px", sm: "14px", md: "16px" },
+              }}
+            >
+              ❌ Từ chối
+            </Typography>
+          </ButtonBase>
+        </Box>
       </Box>
     </>
   );

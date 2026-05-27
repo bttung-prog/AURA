@@ -229,6 +229,40 @@ export default function Statistic() {
               0
             </Typography>
           </Box>
+          <Box
+            sx={{
+              width: "300px",
+              display: "flex",
+              flexDirection: "column",
+              borderLeft: "5px solid rgba(43, 108, 55, 1)",
+              boxShadow: "rgba(59, 90, 229, 0.1) 0px 8px 24px",
+              borderRadius: "12px",
+              gap: "8px",
+              p: "24px",
+              "&:hover": {
+                transform: "scale(1.03)",
+                transition: "transform 0.2s ease-in-out",
+              },
+            }}
+          >
+            <Typography
+              sx={{
+                color: "black",
+                fontSize: { xs: "16px", sm: "24px" },
+              }}
+            >
+              Doanh thu
+            </Typography>
+            <Typography
+              sx={{
+                color: "#3b5ae5ff",
+                fontSize: { xs: "16px", sm: "24px" },
+                fontWeight: "bold",
+              }}
+            >
+              0
+            </Typography>
+          </Box>
         </Box>
         <Box
           sx={{
