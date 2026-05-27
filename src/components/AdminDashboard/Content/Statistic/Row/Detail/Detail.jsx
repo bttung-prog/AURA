@@ -3,13 +3,8 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
-import Reason from "./Reason/Reason";
-import UnlockConfirm from "./UnlockConfirm/UnlockConfirm";
 
 export default function Detail({ account, setSelectedAccount }) {
-  const [openReason, setOpenReason] = useState(false);
-  const [openUnlock, setOpenUnlock] = useState(false);
-
   return (
     <>
       <Box
@@ -435,52 +430,8 @@ export default function Detail({ account, setSelectedAccount }) {
               />
             </Box>
           </Box>
-          <Box
-            sx={{
-              height: "40px",
-              display: "flex",
-              gap: 2,
-            }}
-          >
-            <Button
-              variant="contained"
-              disabled={account.isVerify}
-              size="medium"
-              sx={{
-                backgroundColor: "rgba(4, 123, 66, 1)",
-                fontWeight: "bold",
-                "&:disabled": {
-                  backgroundColor: "#4caf50",
-                  color: "white",
-                  opacity: 0.7,
-                  pointerEvents: "auto",
-                  cursor: "not-allowed",
-                },
-              }}
-            >
-              {account.isVerify ? "✅ Đã xác thực" : "Phê duyệt"}
-            </Button>
-            <Button
-              onClick={account.isLock ? () => setOpenUnlock(true) : () => setOpenReason(true)}
-              variant="contained"
-              size="medium"
-              sx={{
-                fontWeight: "bold",
-                backgroundColor: account.isLock ? "#eef5eeff" : "#f44336",
-                color: account.isLock ? "black" : "white",
-              }}
-            >
-              {account.isLock ? "🔓 Mở khóa" : "🔒 Khóa tài khoản"}
-            </Button>
-          </Box>
         </Box>
       </Box>
-      {openReason && (
-        <Reason openReason={openReason} setOpenReason={setOpenReason} />
-      )}
-      {openUnlock && (
-        <UnlockConfirm setOpenUnlock={setOpenUnlock} />
-      )}
     </>
   );
 }
