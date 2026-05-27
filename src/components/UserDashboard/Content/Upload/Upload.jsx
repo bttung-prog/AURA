@@ -142,6 +142,16 @@ export default function Upload() {
           >
             Vui lòng tải lên ảnh võng mạc để bắt đầu phân tích từ AI
           </Typography>
+          <Typography
+            variant="subtitle1"
+            sx={{
+              color: "#3b5ae5ff",
+              fontWeight: "bold",
+              fontSize: { xs: "13px", sm: "16px" },
+            }}
+          >
+            Lượt tải còn lại: 10
+          </Typography>
         </Box>
         <Box
           sx={{

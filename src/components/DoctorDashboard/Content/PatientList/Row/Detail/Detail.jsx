@@ -2,6 +2,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
+import retinalImage from "../../../../../../assets/background.png";
 
 export default function Detail({ patient, setSelectedPatient }) {
   return (
@@ -22,6 +23,7 @@ export default function Detail({ patient, setSelectedPatient }) {
       <Box
         sx={{
           width: { xs: "95%", sm: "800px" },
+          height: "500px",
           display: "flex",
           flexDirection: "column",
           bgcolor: "rgb(255, 255, 250)",
@@ -38,9 +40,6 @@ export default function Detail({ patient, setSelectedPatient }) {
             display: "flex",
             justifyContent: "space-between",
             alignItems: "center",
-            position: "sticky",
-            top: 0,
-            zIndex: 1000,
             backgroundColor: "rgb(255, 255, 250)",
           }}
         >
@@ -50,7 +49,7 @@ export default function Detail({ patient, setSelectedPatient }) {
               fontWeight: "bold",
             }}
           >
-            Thông tin bệnh nhân
+            Chi tiết bệnh án
           </Typography>
           <Button
             variant="outlined"
@@ -68,6 +67,17 @@ export default function Detail({ patient, setSelectedPatient }) {
             Đóng
           </Button>
         </Box>
+        <Box
+          sx={{
+            height: { xs: "128px", sm: "256px" },
+            flexShrink: 0,
+            backgroundImage: `url(${retinalImage})`,
+            backgroundSize: "contain",
+            backgroundPosition: "center",
+            backgroundRepeat: "no-repeat",
+            borderRadius: "16px",
+          }}
+        ></Box>
         <Box
           sx={{
             display: "flex",
@@ -90,10 +100,10 @@ export default function Detail({ patient, setSelectedPatient }) {
                 color: "black",
               }}
             >
-              Mã bệnh nhân
+              Mã bệnh án
             </Typography>
             <TextField
-              value={patient.id}
+              value={patient.patientID}
               slotProps={{
                 input: {
                   readOnly: true,
@@ -131,6 +141,70 @@ export default function Detail({ patient, setSelectedPatient }) {
               }}
             />
           </Box>
+          <Box
+            sx={{
+              width: "50%",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
+            }}
+          >
+            <Typography
+              sx={{
+                fontWeight: "bold",
+                fontSize: { xs: "14px", sm: "16px" },
+                color: "black",
+              }}
+            >
+              Mã bệnh nhân
+            </Typography>
+            <TextField
+              value={patient.patientID}
+              slotProps={{
+                input: {
+                  readOnly: true,
+                },
+              }}
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  height: "52px",
+                  borderRadius: "12px",
+
+                  "& fieldset": {
+                    border: "2px solid #E0E0E0",
+                    transition: "all 0.3s ease",
+                  },
+
+                  "&:hover fieldset": {
+                    borderColor: "#bdbdbd",
+                  },
+
+                  "&.Mui-focused fieldset": {
+                    borderColor: "blue",
+                  },
+                },
+
+                "& .MuiInputBase-input": {
+                  height: "100%",
+                  boxSizing: "border-box",
+                  color: "black",
+                },
+
+                "& .MuiInputBase-input::placeholder": {
+                  color: "#bdbdbd",
+                  opacity: 1,
+                },
+              }}
+            />
+          </Box>
+        </Box>
+        <Box
+          sx={{
+            display: "flex",
+            flexDirection: "row",
+            gap: "8px",
+          }}
+        >
           <Box
             sx={{
               width: "50%",
@@ -187,14 +261,6 @@ export default function Detail({ patient, setSelectedPatient }) {
               }}
             />
           </Box>
-        </Box>
-        <Box
-          sx={{
-            display: "flex",
-            flexDirection: "row",
-            gap: "8px",
-          }}
-        >
           <Box
             sx={{
               width: "50%",
@@ -210,66 +276,10 @@ export default function Detail({ patient, setSelectedPatient }) {
                 color: "black",
               }}
             >
-              Tuổi/Giới tính
+              Tuổi / Giới tính
             </Typography>
             <TextField
-              value={patient.age + "/" + patient.gender}
-              slotProps={{
-                input: {
-                  readOnly: true,
-                },
-              }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  height: "52px",
-                  borderRadius: "12px",
-
-                  "& fieldset": {
-                    border: "2px solid #E0E0E0",
-                    transition: "all 0.3s ease",
-                  },
-
-                  "&:hover fieldset": {
-                    borderColor: "#bdbdbd",
-                  },
-
-                  "&.Mui-focused fieldset": {
-                    borderColor: "blue",
-                  },
-                },
-
-                "& .MuiInputBase-input": {
-                  height: "100%",
-                  boxSizing: "border-box",
-                  color: "black",
-                },
-
-                "& .MuiInputBase-input::placeholder": {
-                  color: "#bdbdbd",
-                  opacity: 1,
-                },
-              }}
-            />
-          </Box>
-          <Box
-            sx={{
-              width: "50%",
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
-            }}
-          >
-            <Typography
-              sx={{
-                fontWeight: "bold",
-                fontSize: { xs: "14px", sm: "16px" },
-                color: "black",
-              }}
-            >
-              Số điện thoại
-            </Typography>
-            <TextField
-              value={patient.phone}
+              value={patient.age + " / " + patient.gender}
               slotProps={{
                 input: {
                   readOnly: true,
@@ -330,7 +340,7 @@ export default function Detail({ patient, setSelectedPatient }) {
                 color: "black",
               }}
             >
-              Ngày khám
+              Ngày tạo
             </Typography>
             <TextField
               value={patient.date}
@@ -428,6 +438,64 @@ export default function Detail({ patient, setSelectedPatient }) {
             />
           </Box>
         </Box>
+        <Box
+          sx={{
+            width: "100%",
+            display: "flex",
+            flexDirection: "column",
+            gap: "8px",
+          }}
+        >
+          <Typography
+            sx={{
+              fontWeight: "bold",
+              fontSize: { xs: "14px", sm: "16px" },
+              color: "black",
+            }}
+          >
+            Mô tả
+          </Typography>
+          <TextField
+            multiline
+            rows={4}
+            value={patient.description}
+            slotProps={{
+              input: {
+                readOnly: true,
+              },
+            }}
+            sx={{
+              "& .MuiOutlinedInput-root": {
+                height: "100px",
+                borderRadius: "12px",
+
+                "& fieldset": {
+                  border: "2px solid #E0E0E0",
+                  transition: "all 0.3s ease",
+                },
+
+                "&:hover fieldset": {
+                  borderColor: "#bdbdbd",
+                },
+
+                "&.Mui-focused fieldset": {
+                  borderColor: "blue",
+                },
+              },
+
+              "& .MuiInputBase-input": {
+                height: "100%",
+                boxSizing: "border-box",
+                color: "black",
+              },
+
+              "& .MuiInputBase-input::placeholder": {
+                color: "#bdbdbd",
+                opacity: 1,
+              },
+            }}
+          />
+        </Box>
         <Button
           variant="contained"
           sx={{
@@ -441,7 +509,7 @@ export default function Detail({ patient, setSelectedPatient }) {
             },
           }}
         >
-          🗨️ Nhắn tin
+          Tiếp nhận
         </Button>
       </Box>
     </Box>

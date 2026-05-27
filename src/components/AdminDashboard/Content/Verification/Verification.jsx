@@ -140,7 +140,7 @@ export default function Verification() {
             </Typography>
             <Typography
               sx={{
-                width: { xs: "70px", sm: "100px" },
+                width: { xs: "150px", sm: "200px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",
               }}
