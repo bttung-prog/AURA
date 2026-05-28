@@ -76,7 +76,7 @@ export default function AccountManagement() {
           </Typography>
           <TextField
             id="search-task"
-            placeholder="Tìm kiếm theo họ tên"
+            placeholder="Tìm kiếm theo email"
             variant="outlined"
             slotProps={{
               input: {

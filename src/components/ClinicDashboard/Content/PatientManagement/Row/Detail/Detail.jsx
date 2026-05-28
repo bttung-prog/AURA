@@ -2,8 +2,11 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
+import { useState } from "react";
 
 export default function Detail({ patient, setSelectedPatient }) {
+  const [openConfirm, setOpenConfirm] = useState(false);
+
   return (
     <Box
       sx={{
@@ -430,6 +433,7 @@ export default function Detail({ patient, setSelectedPatient }) {
         </Box>
         <Button
           variant="contained"
+          onClick={() => setOpenConfirm(true)}
           sx={{
             width: { xs: "100%", sm: "50px" },
             height: { xs: "40px", sm: "auto" },
@@ -444,6 +448,124 @@ export default function Detail({ patient, setSelectedPatient }) {
           Xóa
         </Button>
       </Box>
+
+      {openConfirm && (
+        <Box
+          sx={{
+            width: "100vw",
+            height: "100vh",
+            position: "fixed",
+            top: 0,
+            left: 0,
+            zIndex: 1001,
+            bgcolor: "rgba(0, 0, 0, 0.5)",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+          }}
+        >
+          <Box
+            sx={{
+              width: { xs: "95%", sm: "500px" },
+              display: "flex",
+              flexDirection: "column",
+              bgcolor: "rgb(255, 255, 250)",
+              boxShadow: "24px",
+              gap: "16px",
+              p: "24px",
+              borderRadius: "16px",
+              overflow: "hidden",
+              overflowY: "auto",
+            }}
+          >
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                position: "sticky",
+                top: 0,
+                zIndex: 1000,
+                backgroundColor: "rgb(255, 255, 250)",
+              }}
+            >
+              <Typography
+                sx={{
+                  fontSize: { xs: "18px", sm: "24px" },
+                  fontWeight: "bold",
+                  color: "black",
+                }}
+              >
+                Xác nhận xóa
+              </Typography>
+              <Button
+                variant="outlined"
+                onClick={() => setOpenConfirm(false)}
+                sx={{
+                  color: "black",
+                  border: "0.5px solid #e0e0e0",
+                  fontSize: "16px",
+                  fontWeight: "bold",
+                  "&:hover": {
+                    backgroundColor: "#e0e0e0",
+                  },
+                }}
+              >
+                Đóng
+              </Button>
+            </Box>
+            
+            <Typography
+              sx={{
+                fontSize: "16px",
+                color: "black",
+                mt: 1,
+                mb: 2,
+              }}
+            >
+              Bạn có chắc chắn muốn xóa thông tin của bệnh nhân này không? Hành động này không thể hoàn tác.
+            </Typography>
+
+            <Box sx={{ display: "flex", gap: "16px", justifyContent: "flex-end" }}>
+              <Button
+                variant="outlined"
+                onClick={() => setOpenConfirm(false)}
+                sx={{
+                  color: "black",
+                  border: "0.5px solid #e0e0e0",
+                  fontSize: "16px",
+                  fontWeight: "bold",
+                  width: { xs: "50%", sm: "150px" },
+                  "&:hover": {
+                    backgroundColor: "#e0e0e0",
+                  },
+                }}
+              >
+                Hủy
+              </Button>
+              <Button
+                variant="contained"
+                onClick={() => {
+                  // TODO: Thực hiện logic xóa bệnh nhân ở đây
+                  setOpenConfirm(false);
+                }} 
+                sx={{
+                  width: { xs: "50%", sm: "150px" },
+                  height: { xs: "40px", sm: "auto" },
+                  fontSize: { xs: "13px", sm: "16px" },
+                  fontWeight: "medium",
+                  backgroundColor: "rgb(239, 80, 96, 1)",
+                  "&:hover": {
+                    backgroundColor: "rgb(220, 68, 85, 1)",
+                  },
+                }}
+              >
+                Xác nhận
+              </Button>
+            </Box>
+          </Box>
+        </Box>
+      )}
     </Box>
   );
 }

@@ -1,4 +1,6 @@
 import { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
+import axios from "axios";
 import AuthFontSize from "../../../constant/AuthFontSize/AuthFontSize";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -16,6 +18,7 @@ const ROLE = {
 };
 
 export default function Body() {
+  const navigate = useNavigate();
   const [userName, setUserName] = useState("");
   const [userNameError, setUserNameError] = useState("");
   const [email, setEmail] = useState("");
@@ -31,6 +34,8 @@ export default function Body() {
   const [doctorCodeError, setDoctorCodeError] = useState("");
   const [clinicCode, setClinicCode] = useState("");
   const [clinicCodeError, setClinicCodeError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
+  const [serverError, setServerError] = useState("");
 
   useEffect(() => {
     const handleClickRoleOutside = (event) => {
@@ -174,8 +179,32 @@ export default function Body() {
     setClinicCodeError("");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setIsLoading(true);
+    setServerError("");
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/auth/signup",
+        {
+          userName,
+          email,
+          password,
+          role,
+          doctorCode,
+          clinicCode,
+        },
+      );
+      if (response.status === 201) {
+        navigate("/sign-in");
+      }
+    } catch (error) {
+      setServerError(
+        error.response?.data?.message || "Đã xảy ra lỗi. Vui lòng thử lại.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
   const isDisabled =
@@ -188,7 +217,8 @@ export default function Body() {
     !password ||
     !confirmPassword ||
     (role === "doctor" && !doctorCode) ||
-    (role === "clinic" && !clinicCode);
+    (role === "clinic" && !clinicCode) ||
+    isLoading;
 
   return (
     <Box
@@ -747,6 +777,14 @@ export default function Body() {
           </Box>
         </Box>
       )}
+      {serverError && (
+        <Typography
+          color="error"
+          sx={{ fontSize: "14px", textAlign: "center", mb: "8px" }}
+        >
+          {serverError}
+        </Typography>
+      )}
       <Button
         type="submit"
         variant="contained"
@@ -771,7 +809,7 @@ export default function Body() {
           },
         }}
       >
-        Đăng ký
+        {isLoading ? "Đang xử lý..." : "Đăng ký"}
       </Button>
     </Box>
   );

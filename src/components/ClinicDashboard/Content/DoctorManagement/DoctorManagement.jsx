@@ -106,7 +106,7 @@ export default function DoctorManagement() {
           >
             <TextField
               id="search-task"
-              placeholder="Tìm kiếm bác sĩ"
+              placeholder="Nhập họ và tên bác sĩ"
               variant="outlined"
               slotProps={{
                 input: {

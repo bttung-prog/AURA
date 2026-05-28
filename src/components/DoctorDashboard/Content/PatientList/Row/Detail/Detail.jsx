@@ -496,21 +496,6 @@ export default function Detail({ patient, setSelectedPatient }) {
             }}
           />
         </Box>
-        <Button
-          variant="contained"
-          sx={{
-            width: { xs: "100%", sm: "130px" },
-            height: { xs: "40px", sm: "auto" },
-            fontSize: { xs: "13px", sm: "16px" },
-            fontWeight: "medium",
-            backgroundColor: "rgb(83, 82, 237)",
-            "&:hover": {
-              backgroundColor: "rgb(72, 52, 212)",
-            },
-          }}
-        >
-          Tiếp nhận
-        </Button>
       </Box>
     </Box>
   );
