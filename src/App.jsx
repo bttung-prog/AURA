@@ -1,4 +1,5 @@
 import { Routes, Route, Navigate } from "react-router-dom";
+import ProtectedRoute from "./ProtectedRoute";
 import SignIn from "./pages/SignIn";
 import SignUp from "./pages/SignUp";
 import User from "./pages/User";
@@ -13,10 +14,21 @@ export default function App() {
       <Route path="/sign-up" element={<SignUp />} />
       <Route path="/sign-in" element={<SignIn />} />
       <Route path="/forgot-password" element={<ForgotPassword />} />
-      <Route path="/user/*" element={<User />} />
-      <Route path="/doctor/*" element={<Doctor />} />
-      <Route path="/clinic/*" element={<Clinic />} />
-      <Route path="/admin/*" element={<Admin />} />
+
+      {/* Protected Routes */}
+      <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
+        <Route path="/user/*" element={<User />} />
+      </Route>
+      <Route element={<ProtectedRoute allowedRoles={["doctor"]} />}>
+        <Route path="/doctor/*" element={<Doctor />} />
+      </Route>
+      <Route element={<ProtectedRoute allowedRoles={["clinic"]} />}>
+        <Route path="/clinic/*" element={<Clinic />} />
+      </Route>
+      <Route element={<ProtectedRoute allowedRoles={["admin"]} />}>
+        <Route path="/admin/*" element={<Admin />} />
+      </Route>
+
       <Route path="/" element={<Navigate to="/sign-in" replace />} />
     </Routes>
   );

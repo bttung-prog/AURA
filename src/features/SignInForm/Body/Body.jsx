@@ -1,5 +1,8 @@
-import { useState } from "react";
-import { Link } from "react-router-dom";
+import { useState, useContext } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import axios from "axios";
+import { AuthContext } from "../../../context/AuthContext";
+import CircularProgress from "@mui/material/CircularProgress";
 import AuthFontSize from "../../../constant/AuthFontSize/AuthFontSize";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -13,12 +16,17 @@ import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
 
 export default function Body() {
+  const navigate = useNavigate();
+  const { login } = useContext(AuthContext);
+
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
 
   const [emailError, setEmailError] = useState("");
   const [passwordError, setPasswordError] = useState("");
+  const [serverError, setServerError] = useState("");
+  const [isLoading, setIsLoading] = useState(false);
 
   const isValidEmail = (email) => {
     return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
@@ -70,11 +78,36 @@ export default function Body() {
     setPasswordError("");
   };
 
-  const handleSubmit = (event) => {
+  const handleSubmit = async (event) => {
     event.preventDefault();
+    setServerError("");
+    setIsLoading(true);
+
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/auth/signin",
+        {
+          email,
+          password,
+        },
+      );
+
+      if (response.status === 200) {
+        const { token, user } = response.data;
+        login(user, token);
+        navigate(`/${user.role}`);
+      }
+    } catch (error) {
+      setServerError(
+        error.response?.data?.message || "Đã xảy ra lỗi. Vui lòng thử lại.",
+      );
+    } finally {
+      setIsLoading(false);
+    }
   };
 
-  const isDisabled = emailError || passwordError || !email || !password;
+  const isDisabled =
+    emailError || passwordError || !email || !password || isLoading;
 
   return (
     <Box
@@ -253,7 +286,7 @@ export default function Body() {
             },
           }}
         />
-        <Link to="/forgot-password" style={{ textDecoration: 'none' }}>
+        <Link to="/forgot-password" style={{ textDecoration: "none" }}>
           <Typography
             sx={{
               fontSize: AuthFontSize,
@@ -270,6 +303,18 @@ export default function Body() {
           </Typography>
         </Link>
       </Box>
+
+      {serverError && (
+        <Box>
+          <Typography
+            color="red"
+            sx={{ fontSize: "14px", textAlign: "center" }}
+          >
+            {serverError}
+          </Typography>
+        </Box>
+      )}
+
       <Button
         type="submit"
         variant="contained"
@@ -295,6 +340,19 @@ export default function Body() {
         }}
       >
         Đăng nhập
+        {isLoading && (
+          <CircularProgress
+            size={24}
+            sx={{
+              color: "white",
+              position: "absolute",
+              top: "50%",
+              left: "50%",
+              marginTop: "-12px",
+              marginLeft: "-12px",
+            }}
+          />
+        )}
       </Button>
     </Box>
   );
