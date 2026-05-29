@@ -3,7 +3,7 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Detail from "./Detail/Detail";
 
-export default function Row({ doctor }) {
+export default function Row({ doctor, onRefresh }) {
   const [selectedDoctor, setSelectedDoctor] = useState(null);
 
   return (
@@ -102,7 +102,7 @@ export default function Row({ doctor }) {
         </Typography>
       </Box>
       {selectedDoctor && (
-        <Detail doctor={selectedDoctor} setSelectedDoctor={setSelectedDoctor} />
+        <Detail doctor={selectedDoctor} setSelectedDoctor={setSelectedDoctor} onRefresh={onRefresh} />
       )}
     </>
   );

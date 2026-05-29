@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -10,59 +11,36 @@ import AddDoctor from "./AddDoctor/AddDoctor";
 
 export default function DoctorManagement() {
   const [addDoctor, setAddDoctor] = useState(false);
+  const [doctors, setDoctors] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const doctors = [
-    {
-      id: "#BS001",
-      name: "Nguyễn Văn A",
-      age: "25",
-      gender: "Nam",
-      phone: "0123456789",
-      certification: "0123456789",
-      experience: "Kinh nghiệm 1",
-      status: true,
-    },
-    {
-      id: "#BS002",
-      name: "Trần Thị B",
-      age: "26",
-      gender: "Nữ",
-      phone: "0123456790",
-      certification: "0123456789",
-      experience: "Kinh nghiệm 2",
-      status: false,
-    },
-    {
-      id: "#BS003",
-      name: "Trần Thị B",
-      age: "26",
-      gender: "Nữ",
-      phone: "0123456790",
-      certification: "0123456789",
-      experience: "Kinh nghiệm 3",
-      status: true,
-    },
-    {
-      id: "#BS004",
-      name: "Trần Thị B",
-      age: "26",
-      gender: "Nữ",
-      phone: "0123456790",
-      certification: "0123456789",
-      experience: "Kinh nghiệm 4",
-      status: false,
-    },
-    {
-      id: "#BS005",
-      name: "Trần Thị B",
-      age: "26",
-      gender: "Nữ",
-      phone: "0123456790",
-      certification: "0123456789",
-      experience: "Kinh nghiệm 5",
-      status: true,
-    },
-  ];
+  const fetchDoctors = async () => {
+    try {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const res = await axios.get("http://localhost:5000/api/clinics/doctors", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      setDoctors(res.data);
+    } catch (err) {
+      setError(err.response?.data?.message || "System error. Please try again later.");
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchDoctors();
+  }, []);
+
+  const handleDoctorAdded = () => {
+    fetchDoctors();
+  };
 
   return (
     <>
@@ -108,6 +86,8 @@ export default function DoctorManagement() {
               id="search-task"
               placeholder="Nhập họ và tên bác sĩ"
               variant="outlined"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               slotProps={{
                 input: {
                   startAdornment: (
@@ -277,12 +257,29 @@ export default function DoctorManagement() {
               Hành động
             </Typography>
           </Box>
-          {doctors.map((doctor, index) => (
-            <Row key={index} doctor={doctor} />
-          ))}
+          {loading ? (
+            <Typography sx={{ p: 2 }}>Đang tải danh sách bác sĩ...</Typography>
+          ) : error ? (
+            <Typography sx={{ p: 2, color: "red" }}>{error}</Typography>
+          ) : doctors.length === 0 ? (
+            <Typography sx={{ p: 2 }}>Phòng khám chưa có bác sĩ nào.</Typography>
+          ) : (
+            doctors
+              .filter((doctor) =>
+                doctor.name.toLowerCase().includes(searchQuery.toLowerCase())
+              )
+              .map((doctor, index) => (
+                <Row key={index} doctor={doctor} onRefresh={fetchDoctors} />
+              ))
+          )}
         </Box>
       </Box>
-      {addDoctor && <AddDoctor setAddDoctor={setAddDoctor} />}
+      {addDoctor && (
+        <AddDoctor
+          setAddDoctor={setAddDoctor}
+          onSuccess={handleDoctorAdded}
+        />
+      )}
     </>
   );
 }

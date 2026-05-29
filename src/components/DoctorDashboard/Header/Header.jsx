@@ -1,3 +1,5 @@
+import { useContext } from "react";
+import { AuthContext } from "../../../context/AuthContext";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
@@ -7,6 +9,7 @@ import NotificationsNoneOutlinedIcon from "@mui/icons-material/NotificationsNone
 import Avatar from "@mui/material/Avatar";
 
 export default function Header() {
+  const { logout } = useContext(AuthContext);
   return (
     <Box
       sx={{
@@ -87,6 +90,7 @@ export default function Header() {
           </Avatar>
         </ButtonBase>
         <Button
+          onClick={logout}
           variant="contained"
           sx={{
             width: { xs: "95px", sm: "110px" },

@@ -1,9 +1,53 @@
+import { useState } from "react";
+import axios from "axios";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 
-export default function AddDoctor({ setAddDoctor }) {
+export default function AddDoctor({ setAddDoctor, onSuccess }) {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(false);
+
+  const handleAddDoctor = async () => {
+    if (!email.trim()) {
+      setError("Vui lòng nhập email bác sĩ");
+      return;
+    }
+    
+    setLoading(true);
+    setError(null);
+    setSuccess(false);
+
+    try {
+      const token = localStorage.getItem("token");
+      const res = await axios.post(
+        "http://localhost:5000/api/clinics/doctors",
+        { email },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (res.status === 201) {
+        setSuccess(true);
+        setTimeout(() => {
+          setAddDoctor(false);
+          if (onSuccess) onSuccess();
+        }, 1500); // Close after 1.5s
+      }
+    } catch (err) {
+      console.error(err);
+      setError(err.response?.data?.message || "Lỗi hệ thống. Vui lòng thử lại sau.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -84,10 +128,12 @@ export default function AddDoctor({ setAddDoctor }) {
               color: "black",
             }}
           >
-            Mã bác sĩ
+            Email bác sĩ
           </Typography>
           <TextField
-            placeholder="Nhập mã bác sĩ (VD: BS001)"
+            placeholder="Nhập email bác sĩ"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             sx={{
               "& .MuiOutlinedInput-root": {
                 height: "52px",
@@ -119,9 +165,13 @@ export default function AddDoctor({ setAddDoctor }) {
               },
             }}
           />
+          {error && <Typography sx={{ color: "red", fontSize: "14px" }}>{error}</Typography>}
+          {success && <Typography sx={{ color: "green", fontSize: "14px" }}>Thêm bác sĩ thành công!</Typography>}
         </Box>
         <Button
           variant="contained"
+          onClick={handleAddDoctor}
+          disabled={loading}
           sx={{
             width: { xs: "100%", sm: "125px" },
             height: { xs: "40px", sm: "auto" },
@@ -133,7 +183,7 @@ export default function AddDoctor({ setAddDoctor }) {
             },
           }}
         >
-          Thêm bác sĩ
+          {loading ? "Đang xử lý..." : "Thêm bác sĩ"}
         </Button>
       </Box>
     </Box>

@@ -84,10 +84,10 @@ export default function AddPatient({ setAddPatient }) {
               color: "black",
             }}
           >
-            Mã bệnh nhân
+            Email bệnh nhân
           </Typography>
           <TextField
-            placeholder="Nhập mã bệnh nhân (VD: BN001)"
+            placeholder="Nhập email bệnh nhân"
             sx={{
               "& .MuiOutlinedInput-root": {
                 height: "52px",
