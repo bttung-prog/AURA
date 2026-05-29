@@ -1,4 +1,6 @@
-import { useState, useRef } from "react";
+import { useState, useRef, useEffect, useContext } from "react";
+import axios from "axios";
+import { AuthContext } from "../../../../context/AuthContext";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -7,38 +9,32 @@ import CloudUploadOutlinedIcon from "@mui/icons-material/CloudUploadOutlined";
 import ArrowBackIcon from "@mui/icons-material/ArrowBack";
 
 export default function Upload() {
-  const clinics = [
-    {
-      name: "Phòng khám 1",
-      address: "123 Đường A, Quận 1, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "phongkham1.com",
-    },
-    {
-      name: "Phòng khám 2",
-      address: "123 Đường B, Quận 2, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "phongkham2.com",
-    },
-    {
-      name: "Phòng khám 3",
-      address: "123 Đường C, Quận 3, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "phongkham3.com",
-    },
-    {
-      name: "Phòng khám 4",
-      address: "123 Đường D, Quận 4, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "phongkham4.com",
-    },
-    {
-      name: "Phòng khám 5",
-      address: "123 Đường E, Quận 5, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "phongkham5.com",
-    },
-  ];
+  const [clinics, setClinics] = useState([]);
+  const [loadingClinics, setLoadingClinics] = useState(true);
+  const { token } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchClinics = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:5000/api/users/me/clinics",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+        setClinics(response.data);
+      } catch (error) {
+        console.error("Error fetching clinics", error);
+      } finally {
+        setLoadingClinics(false);
+      }
+    };
+    if (token) {
+      fetchClinics();
+    }
+  }, [token]);
 
   // Trạng thái lưu trữ phòng khám được chọn
   const [selectedClinic, setSelectedClinic] = useState(null);
@@ -130,11 +126,31 @@ export default function Upload() {
     }
   };
 
-  // Xử lý khi nhấn nút "Phân tích ngay"
-  const handleAnalyze = () => {
-    if (selectedFile) {
-      alert(`Bắt đầu phân tích ảnh: ${selectedFile.name} cho ${selectedClinic.name}`);
-      // Gọi API phân tích ảnh hoặc cập nhật state phân tích của bạn ở đây
+  // Xử lý khi nhấn nút "Tải ảnh"
+  const handleSubmit = async () => {
+    if (!selectedFile || !selectedClinic) return;
+
+    const formData = new FormData();
+    formData.append("image", selectedFile);
+    formData.append("clinicId", selectedClinic._id); // Sử dụng _id của clinic
+
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/images/upload",
+        formData,
+        {
+          headers: {
+            "Content-Type": "multipart/form-data",
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+      
+      alert(response.data.message || "Tải ảnh thành công!");
+      handleCancel(); // Reset form sau khi tải thành công
+    } catch (error) {
+      console.error("Lỗi khi tải ảnh:", error);
+      alert(error.response?.data?.message || "Đã xảy ra lỗi khi tải ảnh. Vui lòng thử lại.");
     }
   };
 
@@ -168,7 +184,7 @@ export default function Upload() {
                 color: "black",
                 fontWeight: "bold",
                 fontSize: { xs: "18px", sm: "24px" },
-                textAlign: "center"
+                textAlign: "center",
               }}
             >
               Chọn phòng khám để tải ảnh
@@ -178,64 +194,74 @@ export default function Upload() {
                 display: "flex",
                 flexWrap: "wrap",
                 gap: "32px",
-                justifyContent: "center"
+                justifyContent: "center",
               }}
             >
-              {clinics.map((clinic, index) => (
-                <Box
-                  key={index}
-                  onClick={() => setSelectedClinic(clinic)}
-                  sx={{
-                    width: { xs: "100%", sm: "420px" },
-                    display: "flex",
-                    flexDirection: "column",
-                    backgroundColor: "white",
-                    border: "1px solid #eee",
-                    boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
-                    p: "24px",
-                    gap: "16px",
-                    cursor: "pointer",
-                    borderRadius: "12px",
-                    "&:hover": {
-                      scale: "1.02",
-                      transition: "all 0.3s ease-in-out",
-                      boxShadow: "0 16px 32px rgba(0,0,0,0.12)",
-                      borderColor: "rgb(83, 82, 237)",
-                    },
-                  }}
-                >
-                  <Typography
+              {loadingClinics ? (
+                <Typography sx={{ color: "gray" }}>
+                  Đang tải danh sách phòng khám...
+                </Typography>
+              ) : clinics.length === 0 ? (
+                <Typography sx={{ color: "gray" }}>
+                  Bạn chưa thuộc phòng khám nào.
+                </Typography>
+              ) : (
+                clinics.map((clinic, index) => (
+                  <Box
+                    key={index}
+                    onClick={() => setSelectedClinic(clinic)}
                     sx={{
-                      color: "rgb(83, 82, 237)",
-                      fontSize: { xs: "16px", sm: "20px" },
-                      fontWeight: "bold",
+                      width: { xs: "100%", sm: "420px" },
+                      display: "flex",
+                      flexDirection: "column",
+                      backgroundColor: "white",
+                      border: "1px solid #eee",
+                      boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
+                      p: "24px",
+                      gap: "16px",
+                      cursor: "pointer",
+                      borderRadius: "12px",
+                      "&:hover": {
+                        scale: "1.02",
+                        transition: "all 0.3s ease-in-out",
+                        boxShadow: "0 16px 32px rgba(0,0,0,0.12)",
+                        borderColor: "rgb(83, 82, 237)",
+                      },
                     }}
                   >
-                    {clinic.name}
-                  </Typography>
-                  <Typography sx={{ color: "black", fontSize: "14px" }}>
-                    Địa chỉ: {clinic.address}
-                  </Typography>
-                  <Typography sx={{ color: "black", fontSize: "14px" }}>
-                    📞 {clinic.phone}
-                  </Typography>
-                  <Typography sx={{ color: "black", fontSize: "14px" }}>
-                    🌐 {clinic.website}
-                  </Typography>
-                  <Button
-                    variant="outlined"
-                    sx={{
-                      mt: "8px",
-                      color: "rgb(83, 82, 237)",
-                      borderColor: "rgb(83, 82, 237)",
-                      textTransform: "none",
-                      fontWeight: "bold",
-                    }}
-                  >
-                    Chọn phòng khám này
-                  </Button>
-                </Box>
-              ))}
+                    <Typography
+                      sx={{
+                        color: "rgb(83, 82, 237)",
+                        fontSize: { xs: "16px", sm: "20px" },
+                        fontWeight: "bold",
+                      }}
+                    >
+                      {clinic.name}
+                    </Typography>
+                    <Typography sx={{ color: "black", fontSize: "14px" }}>
+                      Địa chỉ: {clinic.address}
+                    </Typography>
+                    <Typography sx={{ color: "black", fontSize: "14px" }}>
+                      📞 {clinic.phone}
+                    </Typography>
+                    <Typography sx={{ color: "black", fontSize: "14px" }}>
+                      🌐 {clinic.website}
+                    </Typography>
+                    <Button
+                      variant="outlined"
+                      sx={{
+                        mt: "8px",
+                        color: "rgb(83, 82, 237)",
+                        borderColor: "rgb(83, 82, 237)",
+                        textTransform: "none",
+                        fontWeight: "bold",
+                      }}
+                    >
+                      Chọn phòng khám này
+                    </Button>
+                  </Box>
+                ))
+              )}
             </Box>
           </Box>
         ) : (
@@ -258,7 +284,7 @@ export default function Upload() {
                   color: "gray",
                   textTransform: "none",
                   fontWeight: "bold",
-                  "&:hover": { backgroundColor: "rgba(0,0,0,0.05)" }
+                  "&:hover": { backgroundColor: "rgba(0,0,0,0.05)" },
                 }}
               >
                 Quay lại chọn phòng khám
@@ -269,7 +295,7 @@ export default function Upload() {
                 display: "flex",
                 flexDirection: "column",
                 alignItems: "center",
-                mb: "16px"
+                mb: "16px",
               }}
             >
               <Typography
@@ -278,17 +304,20 @@ export default function Upload() {
                   color: "black",
                   fontWeight: "bold",
                   fontSize: { xs: "15px", sm: "24px" },
-                  textAlign: "center"
+                  textAlign: "center",
                 }}
               >
-                Tải ảnh cho <span style={{ color: "rgb(83, 82, 237)" }}>{selectedClinic.name}</span>
+                Tải ảnh cho phòng khám{" "}
+                <span style={{ color: "rgb(83, 82, 237)" }}>
+                  {selectedClinic.name}
+                </span>
               </Typography>
               <Typography
                 variant="subtitle1"
                 sx={{
                   color: "black",
                   fontSize: { xs: "13px", sm: "16px" },
-                  textAlign: "center"
+                  textAlign: "center",
                 }}
               >
                 Vui lòng tải lên ảnh võng mạc để bắt đầu phân tích từ AI
@@ -445,7 +474,11 @@ export default function Upload() {
                     }}
                   >
                     <Box
-                      sx={{ display: "flex", flexDirection: "column", gap: "4px" }}
+                      sx={{
+                        display: "flex",
+                        flexDirection: "column",
+                        gap: "4px",
+                      }}
                     >
                       <Typography
                         sx={{
@@ -477,7 +510,7 @@ export default function Upload() {
                     >
                       <Button
                         variant="contained"
-                        onClick={handleAnalyze}
+                        onClick={handleSubmit}
                         sx={{
                           backgroundColor: "rgb(83, 82, 237)",
                           color: "#FFFFFF",
@@ -490,7 +523,7 @@ export default function Upload() {
                           },
                         }}
                       >
-                        Phân tích ngay
+                        Tải ảnh
                       </Button>
                       <Button
                         variant="contained"
