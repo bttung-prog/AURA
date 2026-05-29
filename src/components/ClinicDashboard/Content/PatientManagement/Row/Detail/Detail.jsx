@@ -3,9 +3,33 @@ import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 import { useState } from "react";
+import axios from "axios";
 
-export default function Detail({ patient, setSelectedPatient }) {
+export default function Detail({ patient, setSelectedPatient, onRefresh }) {
   const [openConfirm, setOpenConfirm] = useState(false);
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+
+  const handleDeletePatient = async () => {
+    try {
+      setLoading(true);
+      setError(null);
+      const token = localStorage.getItem("token");
+      await axios.delete(`http://localhost:5000/api/clinics/patients/${patient.id}`, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      setOpenConfirm(false);
+      setSelectedPatient(null);
+      if (onRefresh) onRefresh();
+    } catch (err) {
+      console.error(err);
+      setError(err.response?.data?.message || "Lỗi hệ thống. Vui lòng thử lại sau.");
+    } finally {
+      setLoading(false);
+    }
+  };
 
   return (
     <Box
@@ -474,9 +498,15 @@ export default function Detail({ patient, setSelectedPatient }) {
             <Box
               sx={{ display: "flex", gap: "16px", justifyContent: "flex-end" }}
             >
+              {error && (
+                <Typography sx={{ color: "red", fontSize: "14px", width: "100%", mb: 1, textAlign: "right" }}>
+                  {error}
+                </Typography>
+              )}
               <Button
                 variant="outlined"
                 onClick={() => setOpenConfirm(false)}
+                disabled={loading}
                 sx={{
                   color: "black",
                   border: "0.5px solid #e0e0e0",
@@ -492,10 +522,8 @@ export default function Detail({ patient, setSelectedPatient }) {
               </Button>
               <Button
                 variant="contained"
-                onClick={() => {
-                  // TODO: Thực hiện logic xóa bệnh nhân ở đây
-                  setOpenConfirm(false);
-                }}
+                onClick={handleDeletePatient}
+                disabled={loading}
                 sx={{
                   width: { xs: "50%", sm: "150px" },
                   height: { xs: "40px", sm: "auto" },
@@ -507,7 +535,7 @@ export default function Detail({ patient, setSelectedPatient }) {
                   },
                 }}
               >
-                Xác nhận
+                {loading ? "Đang xử lý..." : "Xác nhận"}
               </Button>
             </Box>
           </Box>

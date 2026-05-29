@@ -1,9 +1,52 @@
+import { useState } from "react";
+import axios from "axios";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
 
-export default function AddPatient({ setAddPatient }) {
+export default function AddPatient({ setAddPatient, onSuccess }) {
+  const [email, setEmail] = useState("");
+  const [loading, setLoading] = useState(false);
+  const [error, setError] = useState(null);
+  const [success, setSuccess] = useState(false);
+
+  const handleAddPatient = async () => {
+    if (!email.trim()) {
+      setError("Vui lòng nhập email bệnh nhân");
+      return;
+    }
+    
+    setLoading(true);
+    setError(null);
+    setSuccess(false);
+
+    try {
+      const token = localStorage.getItem("token");
+      const res = await axios.post(
+        "http://localhost:5000/api/clinics/patients",
+        { email },
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
+        }
+      );
+
+      if (res.status === 201) {
+        setSuccess(true);
+        setTimeout(() => {
+          setAddPatient(false);
+          if (onSuccess) onSuccess();
+        }, 1500); // Close after 1.5s
+      }
+    } catch (err) {
+      console.error(err);
+      setError(err.response?.data?.message || "Lỗi hệ thống. Vui lòng thử lại sau.");
+    } finally {
+      setLoading(false);
+    }
+  };
   return (
     <Box
       sx={{
@@ -88,6 +131,8 @@ export default function AddPatient({ setAddPatient }) {
           </Typography>
           <TextField
             placeholder="Nhập email bệnh nhân"
+            value={email}
+            onChange={(e) => setEmail(e.target.value)}
             sx={{
               "& .MuiOutlinedInput-root": {
                 height: "52px",
@@ -119,9 +164,13 @@ export default function AddPatient({ setAddPatient }) {
               },
             }}
           />
+          {error && <Typography sx={{ color: "red", fontSize: "14px" }}>{error}</Typography>}
+          {success && <Typography sx={{ color: "green", fontSize: "14px" }}>Thêm bệnh nhân thành công!</Typography>}
         </Box>
         <Button
           variant="contained"
+          onClick={handleAddPatient}
+          disabled={loading}
           sx={{
             width: { xs: "100%", sm: "160px" },
             height: { xs: "40px", sm: "auto" },
@@ -133,7 +182,7 @@ export default function AddPatient({ setAddPatient }) {
             },
           }}
         >
-          Thêm bệnh nhân
+          {loading ? "Đang xử lý..." : "Thêm bệnh nhân"}
         </Button>
       </Box>
     </Box>

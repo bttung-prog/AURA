@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
+import axios from "axios";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -10,36 +11,36 @@ import AddPatient from "./AddPatient/AddPatient";
 
 export default function PatientManagement() {
   const [addPatient, setAddPatient] = useState(false);
+  const [patients, setPatients] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const [error, setError] = useState(null);
+  const [searchQuery, setSearchQuery] = useState("");
 
-  const patients = [
-    {
-      id: "#BN001",
-      name: "Nguyễn Văn A",
-      age: "25",
-      gender: "Nam",
-      dateOfBirth: "01/01/2000",
-      phone: "0123456789",
-      imageCount: 10,
-    },
-    {
-      id: "#BN002",
-      name: "Trần Thị B",
-      age: "26",
-      gender: "Nữ",
-      dateOfBirth: "01/01/2000",
-      phone: "0123456790",
-      imageCount: 11,
-    },
-    {
-      id: "#BN003",
-      name: "Trần Thị C",
-      age: "27",
-      gender: "Nữ",
-      dateOfBirth: "01/01/2000",
-      phone: "0123456791",
-      imageCount: 12,
-    },
-  ];
+  const fetchPatients = async () => {
+    try {
+      setLoading(true);
+      const token = localStorage.getItem("token");
+      const res = await axios.get("http://localhost:5000/api/clinics/patients", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      setPatients(res.data);
+    } catch (err) {
+      setError(err.response?.data?.message || "System error. Please try again later.");
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  useEffect(() => {
+    fetchPatients();
+  }, []);
+
+  const handlePatientAdded = () => {
+    fetchPatients();
+  };
 
   return (
     <>
@@ -85,6 +86,8 @@ export default function PatientManagement() {
               id="search-task"
               placeholder="Tìm kiếm bệnh nhân"
               variant="outlined"
+              value={searchQuery}
+              onChange={(e) => setSearchQuery(e.target.value)}
               slotProps={{
                 input: {
                   startAdornment: (
@@ -245,12 +248,26 @@ export default function PatientManagement() {
               Hành động
             </Typography>
           </Box>
-          {patients.map((patient, index) => (
-            <Row patient={patient} key={index} />
-          ))}
+          {loading ? (
+            <Typography sx={{ p: 2 }}>Đang tải danh sách bệnh nhân...</Typography>
+          ) : error ? (
+            <Typography sx={{ p: 2, color: "red" }}>{error}</Typography>
+          ) : patients.length === 0 ? (
+            <Typography sx={{ p: 2 }}>Phòng khám chưa có bệnh nhân nào.</Typography>
+          ) : (
+            patients
+              .filter((patient) =>
+                patient.name.toLowerCase().includes(searchQuery.toLowerCase())
+              )
+              .map((patient, index) => (
+                <Row key={index} patient={patient} onRefresh={fetchPatients} />
+              ))
+          )}
         </Box>
       </Box>
-      {addPatient && <AddPatient setAddPatient={setAddPatient} />}
+      {addPatient && (
+        <AddPatient setAddPatient={setAddPatient} onSuccess={handlePatientAdded} />
+      )}
     </>
   );
 }
