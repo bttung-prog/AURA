@@ -1,12 +1,14 @@
-import { useState, useEffect } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
+import axios from "axios";
 
 import Row from "./Rows/Row";
+import { AuthContext } from "../../../../context/AuthContext";
 
 export default function History() {
   const [open, setOpen] = useState(false);
@@ -29,98 +31,33 @@ export default function History() {
     return () => document.removeEventListener("mousedown", handleClose);
   }, []);
 
-  const rows = [
-    {
-      fileName: "Phân tích võng mạc",
-      fileType: "JPG",
-      fileSize: "1MB",
-      uploadTime: "2026-05-01 08:30",
-      status: false,
-      riskLevel: "Thấp",
-      description: "Chưa phát hiện dấu hiệu bất thường",
-    },
-    {
-      fileName: "Kiểm tra đáy mắt",
-      fileType: "PNG",
-      fileSize: "2.4MB",
-      uploadTime: "2026-05-02 14:15",
-      status: true,
-      riskLevel: "Cao",
-      description: "Có dấu hiệu tổn thương võng mạc",
-    },
-    {
-      fileName: "Phân tích mắt trái",
-      fileType: "JPEG",
-      fileSize: "850KB",
-      uploadTime: "2026-05-03 09:12",
-      status: false,
-      riskLevel: "Trung bình",
-      description: "Ảnh mờ nhẹ, cần kiểm tra lại",
-    },
-    {
-      fileName: "Quét võng mạc bệnh nhân A",
-      fileType: "JPG",
-      fileSize: "3.1MB",
-      uploadTime: "2026-05-04 17:45",
-      status: true,
-      riskLevel: "Cao",
-      description: "Phát hiện vùng xuất huyết nhỏ",
-    },
-    {
-      fileName: "Kiểm tra thị lực",
-      fileType: "PNG",
-      fileSize: "1.7MB",
-      uploadTime: "2026-05-05 11:05",
-      status: false,
-      riskLevel: "Thấp",
-      description: "Không phát hiện bất thường",
-    },
-    {
-      fileName: "Phân tích võng mạc mắt phải",
-      fileType: "JPEG",
-      fileSize: "4.6MB",
-      uploadTime: "2026-05-06 19:20",
-      status: true,
-      riskLevel: "Trung bình",
-      description: "Có dấu hiệu mạch máu giãn nhẹ",
-    },
-    {
-      fileName: "Ảnh đáy mắt",
-      fileType: "JPG",
-      fileSize: "920KB",
-      uploadTime: "2026-05-07 07:50",
-      status: false,
-      riskLevel: "Thấp",
-      description: "Ảnh đủ điều kiện phân tích",
-    },
-    {
-      fileName: "Kiểm tra võng mạc định kỳ",
-      fileType: "PNG",
-      fileSize: "5.2MB",
-      uploadTime: "2026-05-08 13:40",
-      status: true,
-      riskLevel: "Cao",
-      description: "Phát hiện nguy cơ tiểu đường võng mạc",
-    },
-    {
-      fileName: "Phân tích mắt tổng quát",
-      fileType: "JPEG",
-      fileSize: "2MB",
-      uploadTime: "2026-05-09 10:10",
-      status: false,
-      riskLevel: "Trung bình",
-      description: "Cần chụp lại để tăng độ chính xác",
-    },
-    {
-      fileName: "Quét mắt AI",
-      fileType: "JPG",
-      fileSize: "6.8MB",
-      uploadTime: "2026-05-10 16:55",
-      status: true,
-      riskLevel: "Cao",
-      description: "Phát hiện nhiều vùng bất thường",
-    },
-  ];
+  const [rows, setRows] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { token } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchImages = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:5000/api/images/my-images",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+        setRows(response.data);
+      } catch (error) {
+        console.error("Error fetching images:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (token) {
+      fetchImages();
+    }
+  }, [token]);
 
   const filteredRows = rows.filter((row) => {
     if (status === "Tất cả") return true;
@@ -310,7 +247,7 @@ export default function History() {
                 fontWeight: "bold",
               }}
             >
-              Kích thước
+              Dung lượng
             </Typography>
             <Typography
               sx={{
@@ -340,9 +277,17 @@ export default function History() {
               Hành động
             </Typography>
           </Box>
-          {filteredRows.map((row, index) => (
-            <Row key={index} row={row} />
-          ))}
+          {loading ? (
+            <Typography sx={{ p: 3, color: "gray" }}>
+              Đang tải lịch sử...
+            </Typography>
+          ) : filteredRows.length === 0 ? (
+            <Typography sx={{ p: 3, color: "gray" }}>
+              Không có hình ảnh nào.
+            </Typography>
+          ) : (
+            filteredRows.map((row, index) => <Row key={index} row={row} />)
+          )}
         </Box>
       </Box>
     </>

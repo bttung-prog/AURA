@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useContext } from "react";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
@@ -6,6 +6,8 @@ import TextField from "@mui/material/TextField";
 import IconButton from "@mui/material/IconButton";
 import VisibilityIcon from "@mui/icons-material/Visibility";
 import VisibilityOffIcon from "@mui/icons-material/VisibilityOff";
+import axios from "axios";
+import { AuthContext } from "../../../../../context/AuthContext";
 
 export default function ChangePassword({ setChangePassword }) {
   const [showCurrentPassword, setShowCurrentPassword] = useState(false);
@@ -18,6 +20,8 @@ export default function ChangePassword({ setChangePassword }) {
 
   const [confirmPasswordError, setConfirmPasswordError] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+
+  const { token } = useContext(AuthContext);
 
   const handlePasswordError = (value) => {
     if (!value) {
@@ -82,6 +86,40 @@ export default function ChangePassword({ setChangePassword }) {
   const handleCheckPasswordError = () => {
     if (newPassword !== confirmPassword) {
       setConfirmPasswordError("Mật khẩu không khớp");
+    }
+  };
+
+  const handleSave = async () => {
+    handlePasswordError(currentPassword);
+    handleNewPasswordError(newPassword);
+    handleConfirmPasswordError(confirmPassword);
+    handleCheckPasswordError();
+
+    if (
+      !currentPassword ||
+      currentPassword.length < 8 ||
+      !newPassword ||
+      newPassword.length < 8 ||
+      newPassword !== confirmPassword
+    ) {
+      return;
+    }
+
+    try {
+      const response = await axios.post(
+        "http://localhost:5000/api/auth/change-password",
+        { currentPassword, newPassword },
+        { headers: { Authorization: `Bearer ${token}` } }
+      );
+      alert(response.data.message);
+      setChangePassword(false);
+    } catch (error) {
+      console.error("Change password error:", error);
+      if (error.response && error.response.data.message) {
+        setCurrentPasswordError(error.response.data.message);
+      } else {
+        alert("Đã xảy ra lỗi khi thay đổi mật khẩu.");
+      }
     }
   };
 
@@ -394,6 +432,7 @@ export default function ChangePassword({ setChangePassword }) {
           }}
         >
           <Button
+            onClick={handleSave}
             variant="contained"
             size="medium"
             sx={{

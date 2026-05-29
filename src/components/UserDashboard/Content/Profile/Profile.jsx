@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect, useContext } from "react";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -6,23 +6,47 @@ import Button from "@mui/material/Button";
 import Avatar from "@mui/material/Avatar";
 import TextField from "@mui/material/TextField";
 import CalendarMonthOutlinedIcon from "@mui/icons-material/CalendarMonthOutlined";
+import axios from "axios";
+
 import UpdateInfo from "./UpdateInfo/UpdateInfo";
 import ChangePassword from "./ChangePassword/ChangePassword";
 import ChangeImage from "./ChangeImage/ChangeImage";
+import { AuthContext } from "../../../../context/AuthContext";
 
 export default function Profile() {
   const [updateInfo, setUpdateInfo] = useState(false);
   const [changePassword, setChangePassword] = useState(false);
   const [changeImage, setChangeImage] = useState(false);
 
-  const user = {
-    name: "Hà Văn Quốc Bảo",
-    email: "fake@gmail.com",
-    phoneNumber: "0123456789",
-    dateOfBirth: "01/01/2000",
-    gender: "Nam",
-    address: "123 Đường ABC, Quận 1, TP.HCM",
+  const [user, setUser] = useState({
+    name: "Đang tải...",
+    email: "Đang tải...",
+    phoneNumber: "Đang tải...",
+    dateOfBirth: "Đang tải...",
+    gender: "Đang tải...",
+    address: "Đang tải...",
+  });
+
+  const { token } = useContext(AuthContext);
+
+  const fetchProfile = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/api/users/me", {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      setUser(response.data);
+    } catch (error) {
+      console.error("Error fetching profile:", error);
+    }
   };
+
+  useEffect(() => {
+    if (token) {
+      fetchProfile();
+    }
+  }, [token]);
 
   return (
     <>
@@ -100,7 +124,7 @@ export default function Profile() {
                     fontSize: { xs: "14px", sm: "16px" },
                   }}
                 >
-                  Username
+                  {user.name}
                 </Typography>
                 <Typography
                   sx={{
@@ -108,7 +132,7 @@ export default function Profile() {
                     fontSize: { xs: "14px", sm: "16px" },
                   }}
                 >
-                  Email
+                  {user.email}
                 </Typography>
                 <Typography
                   onClick={() => setChangeImage(true)}
@@ -214,7 +238,7 @@ export default function Profile() {
                     Số điện thoại
                   </Typography>
                   <TextField
-                    value="0123456789"
+                    value={user.phoneNumber}
                     slotProps={{
                       input: {
                         readOnly: true,
@@ -398,7 +422,7 @@ export default function Profile() {
                     Giới tính
                   </Typography>
                   <TextField
-                    value="Nam"
+                    value={user.gender}
                     slotProps={{
                       input: {
                         readOnly: true,
@@ -472,7 +496,9 @@ export default function Profile() {
           </Box>
         </Box>
       </Box>
-      {updateInfo && <UpdateInfo setUpdateInfo={setUpdateInfo} />}
+      {updateInfo && (
+        <UpdateInfo setUpdateInfo={setUpdateInfo} onSuccess={fetchProfile} />
+      )}
       {changePassword && (
         <ChangePassword setChangePassword={setChangePassword} />
       )}

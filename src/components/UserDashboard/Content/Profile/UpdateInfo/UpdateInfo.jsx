@@ -11,13 +11,42 @@ import KeyboardArrowDownOutlinedIcon from "@mui/icons-material/KeyboardArrowDown
 import { LocalizationProvider } from "@mui/x-date-pickers/LocalizationProvider";
 import { AdapterDayjs } from "@mui/x-date-pickers/AdapterDayjs";
 import { DateCalendar } from "@mui/x-date-pickers/DateCalendar";
+import axios from "axios";
+import { useContext } from "react";
+import { AuthContext } from "../../../../../context/AuthContext";
 
-export default function UpdateInfo({ setUpdateInfo }) {
+export default function UpdateInfo({ setUpdateInfo, onSuccess }) {
   const [genderOpen, setGenderOpen] = useState(false);
   const [selectedGender, setSelectedGender] = useState("-- Chọn giới tính --");
 
   const [openDatePicker, setOpenDatePicker] = useState(false);
   const [selectedDate, setSelectedDate] = useState(null);
+
+  const [name, setName] = useState("");
+  const [phone, setPhone] = useState("");
+  const { token } = useContext(AuthContext);
+
+  const handleSave = async () => {
+    try {
+      const payload = {};
+      if (name) payload.name = name;
+      if (phone) payload.phone = phone;
+      if (selectedDate) payload.dateOfBirth = selectedDate.toISOString();
+      if (selectedGender && selectedGender !== "-- Chọn giới tính --")
+        payload.gender = selectedGender;
+
+      await axios.put("http://localhost:5000/api/users/me", payload, {
+        headers: {
+          Authorization: `Bearer ${token}`,
+        },
+      });
+      if (onSuccess) onSuccess();
+      setUpdateInfo(false);
+    } catch (error) {
+      console.error("Error updating info:", error);
+      alert("Đã xảy ra lỗi khi cập nhật thông tin.");
+    }
+  };
 
   const handleGenderOpen = () => {
     setGenderOpen(!genderOpen);
@@ -133,6 +162,8 @@ export default function UpdateInfo({ setUpdateInfo }) {
               Họ và tên
             </Typography>
             <TextField
+              value={name}
+              onChange={(e) => setName(e.target.value)}
               placeholder="Nhập họ và tên"
               sx={{
                 "& .MuiOutlinedInput-root": {
@@ -184,6 +215,8 @@ export default function UpdateInfo({ setUpdateInfo }) {
               Số điện thoại
             </Typography>
             <TextField
+              value={phone}
+              onChange={(e) => setPhone(e.target.value)}
               placeholder="Nhập số điện thoại"
               sx={{
                 "& .MuiOutlinedInput-root": {
@@ -494,6 +527,7 @@ export default function UpdateInfo({ setUpdateInfo }) {
           }}
         >
           <Button
+            onClick={handleSave}
             variant="contained"
             size="medium"
             sx={{

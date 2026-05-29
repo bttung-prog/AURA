@@ -1,41 +1,37 @@
+import { useState, useEffect, useContext } from "react";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
+import axios from "axios";
+import { AuthContext } from "../../../../context/AuthContext";
 
 export default function Clinic() {
-  const clinics = [
-    {
-      name: "Phòng khám 1",
-      address: "123 Đường A,Quận 1, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "[EMAIL_ADDRESS]",
-    },
-    {
-      name: "Phòng khám 2",
-      address: "123 Đường B,Quận 2, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "[EMAIL_ADDRESS]",
-    },
-    {
-      name: "Phòng khám 3",
-      address: "123 Đường C,Quận 3, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "[EMAIL_ADDRESS]",
-    },
-    {
-      name: "Phòng khám 4",
-      address: "123 Đường C,Quận 3, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "[EMAIL_ADDRESS]",
-    },
-    {
-      name: "Phòng khám 5",
-      address: "123 Đường C,Quận 3, Thành phố Hồ Chí Minh",
-      phone: "0123456789",
-      website: "[EMAIL_ADDRESS]",
-    },
-  ];
+  const [clinics, setClinics] = useState([]);
+  const [loading, setLoading] = useState(true);
+  const { token } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchClinics = async () => {
+      try {
+        const response = await axios.get("http://localhost:5000/api/clinics", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+        setClinics(response.data);
+      } catch (error) {
+        console.error("Error fetching clinics:", error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    if (token) {
+      fetchClinics();
+    }
+  }, [token]);
+  // Đã thay thế mock data bằng dữ liệu từ API
 
   return (
     <>
@@ -68,29 +64,31 @@ export default function Clinic() {
             gap: "32px",
           }}
         >
-          {clinics.map((clinic, index) => (
+          {loading ? (
+          <Typography sx={{ color: "gray" }}>Đang tải danh sách phòng khám...</Typography>
+        ) : clinics.length === 0 ? (
+          <Typography sx={{ color: "gray" }}>Không có phòng khám nào.</Typography>
+        ) : (
+          clinics.map((clinic, index) => (
             <Box
               key={index}
               sx={{
-                width: { xs: "100%", sm: "420px" },
+                flex: "0 1 calc(25% - 24px)",
+                minWidth: "250px",
                 display: "flex",
                 flexDirection: "column",
-                backgroundColor: "white",
-                border: "1px solid #eee",
-                boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
-                p: "16px",
+                border: "0.5px solid #e0e0e0",
+                boxShadow: "0 0 16px rgba(83, 82, 237, 0.15)",
+                borderRadius: "16px",
                 gap: "16px",
-                "&: hover": {
-                  scale: "1.01",
-                  transition: "all 0.3s ease-in-out",
-                  boxShadow: "0 16px 32px rgba(0,0,0,0.12)",
-                },
+                p: "24px",
+                backgroundColor: "white",
               }}
             >
               <Typography
                 sx={{
-                  color: "black",
-                  fontSize: { xs: "12px", sm: "16px" },
+                  color: "rgb(83, 82, 237)",
+                  fontSize: { xs: "16px", sm: "20px" },
                   fontWeight: "bold",
                 }}
               >
@@ -100,25 +98,31 @@ export default function Clinic() {
                 sx={{
                   color: "black",
                   fontSize: { xs: "12px", sm: "16px" },
+                  fontWeight: "bold",
                 }}
               >
-                Địa chỉ: {clinic.address}
+                📍 Địa chỉ:{" "}
+                <span style={{ fontWeight: "normal" }}>{clinic.address}</span>
               </Typography>
               <Typography
                 sx={{
                   color: "black",
                   fontSize: { xs: "12px", sm: "16px" },
+                  fontWeight: "bold",
                 }}
               >
-                📞 {clinic.phone}
+                📞 Số điện thoại:{" "}
+                <span style={{ fontWeight: "normal" }}>{clinic.phone}</span>
               </Typography>
               <Typography
                 sx={{
                   color: "black",
                   fontSize: { xs: "12px", sm: "16px" },
+                  fontWeight: "bold",
                 }}
               >
-                🌐 {clinic.website}
+                🌐 Website:{" "}
+                <span style={{ fontWeight: "normal" }}>{clinic.website}</span>
               </Typography>
               <Button
                 variant="contained"
@@ -135,7 +139,8 @@ export default function Clinic() {
                 Đặt lịch khám
               </Button>
             </Box>
-          ))}
+          ))
+        )}
         </Box>
       </Box>
     </>

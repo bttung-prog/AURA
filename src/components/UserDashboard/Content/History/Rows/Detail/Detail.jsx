@@ -87,16 +87,30 @@ export default function Detail({ row, setSelectedRow }) {
               border: "1px solid #eee",
               boxShadow: "0 8px 24px rgba(0,0,0,0.12)",
               p: "16px",
+              display: "flex",
+              flexDirection: "column",
             }}
           >
             <Typography
               sx={{
                 fontWeight: "bold",
                 fontSize: { xs: "13px", sm: "16px" },
+                mb: "8px",
               }}
             >
               Ảnh gốc
             </Typography>
+            <Box
+              component="img"
+              src={`http://localhost:5000${row.imagePath}`}
+              alt="Ảnh võng mạc"
+              sx={{
+                width: "100%",
+                flex: 1,
+                objectFit: "contain",
+                borderRadius: "4px",
+              }}
+            />
           </Box>
           {/* Result */}
           <Box
@@ -166,6 +180,9 @@ export default function Detail({ row, setSelectedRow }) {
                 }}
               >
                 Chi tiết:
+              </Typography>
+              <Typography sx={{ fontSize: { xs: "13px", sm: "16px" } }}>
+                Phòng khám: {row.clinicName}
               </Typography>
               <Typography sx={{ fontSize: { xs: "13px", sm: "16px" } }}>
                 Tên tệp: {row.fileName}
