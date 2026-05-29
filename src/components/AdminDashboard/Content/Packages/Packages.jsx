@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
@@ -6,33 +6,31 @@ import Button from "@mui/material/Button";
 import AddIcon from "@mui/icons-material/Add";
 import Row from "./Row/Row";
 import AddPackage from "./AddPackage/AddPackage";
+import axios from "axios";
 
 export default function Packages() {
   const [openAddPackage, setOpenAddPackage] = useState(false);
+  const [pkgs, setPkgs] = useState([]);
 
-  const pkgs = [
-    {
-      id: "1",
-      name: "Khám Mắt Cơ Bản",
-      price: "200.000",
-      duration: "30",
-      uploadCount: "10",
-    },
-    {
-      id: "2",
-      name: "Khám Mắt Nâng Cao",
-      price: "500.000",
-      duration: "30",
-      uploadCount: "30",
-    },
-    {
-      id: "3",
-      name: "Khám Mắt Chuyên Sâu",
-      price: "999.000",
-      duration: "30",
-      uploadCount: "50",
-    },
-  ];
+  const fetchPackages = async () => {
+    try {
+      const response = await axios.get("http://localhost:5000/api/packages");
+      const mappedPkgs = response.data.map((p) => ({
+        id: p._id,
+        name: p.name,
+        price: p.price,
+        duration: p.expiry,
+        uploadCount: p.max_uploads,
+      }));
+      setPkgs(mappedPkgs);
+    } catch (error) {
+      console.error(error);
+    }
+  };
+
+  useEffect(() => {
+    fetchPackages();
+  }, []);
 
   return (
     <>
@@ -165,12 +163,12 @@ export default function Packages() {
               Hành Động
             </Typography>
           </Box>
-          {pkgs.map((pkg, index) => (
-            <Row key={index} pkg={pkg} />
+          {pkgs.map((pkg) => (
+            <Row key={pkg.id} pkg={pkg} onSuccess={fetchPackages} />
           ))}
         </Box>
       </Box>
-      {openAddPackage && <AddPackage setOpen={setOpenAddPackage} />}
+      {openAddPackage && <AddPackage setOpen={setOpenAddPackage} onSuccess={fetchPackages} />}
     </>
   );
 }

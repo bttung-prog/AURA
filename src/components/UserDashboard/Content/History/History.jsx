@@ -39,7 +39,7 @@ export default function History() {
     const fetchImages = async () => {
       try {
         const response = await axios.get(
-          "http://localhost:5000/api/images/my-images",
+          "http://localhost:5000/api/users/my-images",
           {
             headers: {
               Authorization: `Bearer ${token}`,

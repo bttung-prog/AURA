@@ -90,7 +90,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              10
             </Typography>
           </Box>
           <Box
@@ -124,7 +124,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              5
             </Typography>
           </Box>
           <Box
@@ -158,7 +158,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              2
             </Typography>
           </Box>
           <Box
@@ -192,7 +192,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              34
             </Typography>
           </Box>
           <Box
@@ -260,7 +260,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              340.000 ₫
             </Typography>
           </Box>
         </Box>

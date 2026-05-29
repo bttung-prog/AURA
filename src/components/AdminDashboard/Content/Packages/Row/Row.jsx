@@ -7,7 +7,7 @@ import DeleteIcon from "@mui/icons-material/Delete";
 import ModifyPackage from "./ModifyPackage/ModifyPackage";
 import DeletePackage from "./DeletePackage/DeletePackage";
 
-export default function Row({ pkg }) {
+export default function Row({ pkg, onSuccess }) {
   const [openModifyPackage, setOpenModifyPackage] = useState(false);
   const [openDeletePackage, setOpenDeletePackage] = useState(false);
 
@@ -119,10 +119,10 @@ export default function Row({ pkg }) {
         </Box>
       </Box>
       {openModifyPackage && (
-        <ModifyPackage setOpen={setOpenModifyPackage} pkg={pkg} />
+        <ModifyPackage setOpen={setOpenModifyPackage} pkg={pkg} onSuccess={onSuccess} />
       )}
       {openDeletePackage && (
-        <DeletePackage setOpen={setOpenDeletePackage} pkg={pkg} />
+        <DeletePackage setOpen={setOpenDeletePackage} pkg={pkg} onSuccess={onSuccess} />
       )}
     </>
   );

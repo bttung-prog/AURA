@@ -15,17 +15,22 @@ export default function Detail({ patient, setSelectedPatient, onRefresh }) {
       setLoading(true);
       setError(null);
       const token = localStorage.getItem("token");
-      await axios.delete(`http://localhost:5000/api/clinics/patients/${patient.id}`, {
-        headers: {
-          Authorization: `Bearer ${token}`,
+      await axios.delete(
+        `http://localhost:5000/api/clinics/patients/${patient.id}`,
+        {
+          headers: {
+            Authorization: `Bearer ${token}`,
+          },
         },
-      });
+      );
       setOpenConfirm(false);
       setSelectedPatient(null);
       if (onRefresh) onRefresh();
     } catch (err) {
       console.error(err);
-      setError(err.response?.data?.message || "Lỗi hệ thống. Vui lòng thử lại sau.");
+      setError(
+        err.response?.data?.message || "Lỗi hệ thống. Vui lòng thử lại sau.",
+      );
     } finally {
       setLoading(false);
     }
@@ -104,7 +109,7 @@ export default function Detail({ patient, setSelectedPatient, onRefresh }) {
         >
           <Box
             sx={{
-              width: "100%",
+              width: "50%",
               display: "flex",
               flexDirection: "column",
               gap: "8px",
@@ -121,6 +126,62 @@ export default function Detail({ patient, setSelectedPatient, onRefresh }) {
             </Typography>
             <TextField
               value={patient.name}
+              slotProps={{
+                input: {
+                  readOnly: true,
+                },
+              }}
+              sx={{
+                "& .MuiOutlinedInput-root": {
+                  height: "52px",
+                  borderRadius: "12px",
+
+                  "& fieldset": {
+                    border: "2px solid #E0E0E0",
+                    transition: "all 0.3s ease",
+                  },
+
+                  "&:hover fieldset": {
+                    borderColor: "#bdbdbd",
+                  },
+
+                  "&.Mui-focused fieldset": {
+                    borderColor: "blue",
+                  },
+                },
+
+                "& .MuiInputBase-input": {
+                  height: "100%",
+                  boxSizing: "border-box",
+                  color: "black",
+                },
+
+                "& .MuiInputBase-input::placeholder": {
+                  color: "#bdbdbd",
+                  opacity: 1,
+                },
+              }}
+            />
+          </Box>
+          <Box
+            sx={{
+              width: "50%",
+              display: "flex",
+              flexDirection: "column",
+              gap: "8px",
+            }}
+          >
+            <Typography
+              sx={{
+                fontWeight: "bold",
+                fontSize: { xs: "14px", sm: "16px" },
+                color: "black",
+              }}
+            >
+              Email
+            </Typography>
+            <TextField
+              value={patient.email}
               slotProps={{
                 input: {
                   readOnly: true,
@@ -499,7 +560,15 @@ export default function Detail({ patient, setSelectedPatient, onRefresh }) {
               sx={{ display: "flex", gap: "16px", justifyContent: "flex-end" }}
             >
               {error && (
-                <Typography sx={{ color: "red", fontSize: "14px", width: "100%", mb: 1, textAlign: "right" }}>
+                <Typography
+                  sx={{
+                    color: "red",
+                    fontSize: "14px",
+                    width: "100%",
+                    mb: 1,
+                    textAlign: "right",
+                  }}
+                >
                   {error}
                 </Typography>
               )}

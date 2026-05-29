@@ -17,7 +17,14 @@ export default function App() {
 
   if (isLoading) {
     return (
-      <Box sx={{ display: "flex", justifyContent: "center", alignItems: "center", height: "100vh" }}>
+      <Box
+        sx={{
+          display: "flex",
+          justifyContent: "center",
+          alignItems: "center",
+          height: "100vh",
+        }}
+      >
         <CircularProgress />
       </Box>
     );
@@ -27,9 +34,36 @@ export default function App() {
 
   return (
     <Routes>
-      <Route path="/sign-up" element={isAuthenticated ? <Navigate to={`/${user.role}`} replace /> : <SignUp />} />
-      <Route path="/sign-in" element={isAuthenticated ? <Navigate to={`/${user.role}`} replace /> : <SignIn />} />
-      <Route path="/forgot-password" element={isAuthenticated ? <Navigate to={`/${user.role}`} replace /> : <ForgotPassword />} />
+      <Route
+        path="/sign-up"
+        element={
+          isAuthenticated ? (
+            <Navigate to={`/${user.role}`} replace />
+          ) : (
+            <SignUp />
+          )
+        }
+      />
+      <Route
+        path="/sign-in"
+        element={
+          isAuthenticated ? (
+            <Navigate to={`/${user.role}`} replace />
+          ) : (
+            <SignIn />
+          )
+        }
+      />
+      <Route
+        path="/forgot-password"
+        element={
+          isAuthenticated ? (
+            <Navigate to={`/${user.role}`} replace />
+          ) : (
+            <ForgotPassword />
+          )
+        }
+      />
 
       {/* Protected Routes */}
       <Route element={<ProtectedRoute allowedRoles={["user"]} />}>
@@ -45,7 +79,15 @@ export default function App() {
         <Route path="/admin/*" element={<Admin />} />
       </Route>
 
-      <Route path="/" element={<Navigate to={isAuthenticated ? `/${user.role}` : "/sign-in"} replace />} />
+      <Route
+        path="/"
+        element={
+          <Navigate
+            to={isAuthenticated ? `/${user.role}` : "/sign-in"}
+            replace
+          />
+        }
+      />
     </Routes>
   );
 }

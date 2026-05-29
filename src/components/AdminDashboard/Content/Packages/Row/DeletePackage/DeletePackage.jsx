@@ -1,8 +1,21 @@
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
+import axios from "axios";
 
-export default function DeletePackge({ setOpen, pkg }) {
+export default function DeletePackage({ setOpen, pkg, onSuccess }) {
+  const handleDelete = async () => {
+    try {
+      await axios.delete(`http://localhost:5000/api/packages/${pkg.id}`);
+      alert("Xóa gói khám thành công!");
+      setOpen(false);
+      if (onSuccess) onSuccess();
+    } catch (error) {
+      console.error(error);
+      alert("Có lỗi xảy ra khi xóa gói khám.");
+    }
+  };
+
   return (
     <Box
       sx={{
@@ -98,6 +111,7 @@ export default function DeletePackge({ setOpen, pkg }) {
           </Button>
           <Button
             variant="contained"
+            onClick={handleDelete}
             sx={{
               width: { xs: "50%", sm: "150px" },
               height: { xs: "40px", sm: "auto" },

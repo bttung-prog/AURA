@@ -4,42 +4,33 @@ import Typography from "@mui/material/Typography";
 import TextField from "@mui/material/TextField";
 import InputAdornment from "@mui/material/InputAdornment";
 import Row from "./Row/Row";
+import { useState, useEffect } from "react";
+import axios from "axios";
 
 export default function TrackImage() {
-  const images = [
-    {
-      id: "#HA001",
-      fileName: "Phân tích võng mạc",
-      patientName: "Nguyễn Văn A",
-      uploadDate: "24/3/2026",
-      createDate: "24/5/2026",
-      status: true,
-      riskLevel: "Cao",
-      confidence: "95.0%",
-      detailedAnalysis:
-        "Có dấu hiệu phù nề võng mạc. Cần theo dõi thêm để đánh giá tình trạng.",
-    },
-    {
-      id: "#HA002",
-      fileName: "Phân tích võng mạc",
-      patientName: "Trần Thị B",
-      uploadDate: "24/3/2026",
-      createDate: "24/5/2026",
-      status: true,
-      riskLevel: "Thấp",
-      confidence: "90.0%",
-      detailedAnalysis:
-        "Có dấu hiệu phù nề võng mạc. Cần theo dõi thêm để đánh giá tình trạng.",
-    },
-    {
-      id: "#HA003",
-      fileName: "Phân tích võng mạc",
-      patientName: "Trần Thị B",
-      uploadDate: "24/3/2026",
-      createDate: "24/5/2026",
-      status: false,
-    },
-  ];
+  const [images, setImages] = useState([]);
+  const [searchQuery, setSearchQuery] = useState("");
+
+  useEffect(() => {
+    const fetchTrackingImages = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const res = await axios.get("http://localhost:5000/api/clinics/tracking-images", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+        setImages(res.data);
+      } catch (err) {
+        console.error("Error fetching tracking images:", err);
+      }
+    };
+    fetchTrackingImages();
+  }, []);
+
+  const filteredImages = images.filter((img) =>
+    img.id.toLowerCase().includes(searchQuery.toLowerCase())
+  );
 
   return (
     <>
@@ -78,6 +69,8 @@ export default function TrackImage() {
             id="search-task"
             placeholder="Tìm kiếm ID ảnh"
             variant="outlined"
+            value={searchQuery}
+            onChange={(e) => setSearchQuery(e.target.value)}
             slotProps={{
               input: {
                 startAdornment: (
@@ -212,7 +205,7 @@ export default function TrackImage() {
               Hành động
             </Typography>
           </Box>
-          {images.map((image, index) => (
+          {filteredImages.map((image, index) => (
             <Row key={index} image={image} />
           ))}
         </Box>

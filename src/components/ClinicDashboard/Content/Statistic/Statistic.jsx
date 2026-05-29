@@ -1,8 +1,41 @@
 import { Helmet } from "react-helmet-async";
 import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
+import { useState, useEffect, useContext } from "react";
+import axios from "axios";
+import { AuthContext } from "../../../../context/AuthContext";
 
 export default function Statistic() {
+  const [stats, setStats] = useState({
+    totalDoctors: 0,
+    totalPatients: 0,
+    pendingImages: 0,
+  });
+
+  const { token } = useContext(AuthContext);
+
+  useEffect(() => {
+    const fetchStats = async () => {
+      try {
+        const response = await axios.get(
+          "http://localhost:5000/api/clinics/me/statistics",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
+        setStats(response.data);
+      } catch (error) {
+        console.error("Error fetching clinic stats:", error);
+      }
+    };
+
+    if (token) {
+      fetchStats();
+    }
+  }, [token]);
+
   return (
     <>
       <Helmet>
@@ -58,7 +91,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              {stats.totalDoctors}
             </Typography>
           </Box>
           <Box
@@ -92,7 +125,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              {stats.totalPatients}
             </Typography>
           </Box>
           <Box
@@ -126,7 +159,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              {stats.pendingImages}
             </Typography>
           </Box>
         </Box>

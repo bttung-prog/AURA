@@ -3,8 +3,9 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
+import axios from "axios";
 
-export default function ModifyPackage({ setOpen, pkg }) {
+export default function ModifyPackage({ setOpen, pkg, onSuccess }) {
   const [name, setName] = useState(pkg.name);
   const [description, setDescription] = useState(pkg.description);
   const [price, setPrice] = useState(pkg.price);
@@ -13,6 +14,24 @@ export default function ModifyPackage({ setOpen, pkg }) {
 
   const isDisable = () => {
     return !name || !price || !duration || !uploadCount;
+  };
+
+  const handleUpdate = async () => {
+    try {
+      await axios.put(`http://localhost:5000/api/packages/${pkg.id}`, {
+        name,
+        description,
+        price: Number(price),
+        expiry: Number(duration),
+        max_uploads: Number(uploadCount),
+      });
+      alert("Cập nhật gói khám thành công!");
+      setOpen(false);
+      if (onSuccess) onSuccess();
+    } catch (error) {
+      console.error(error);
+      alert("Có lỗi xảy ra khi cập nhật gói khám.");
+    }
   };
 
   return (
@@ -353,6 +372,7 @@ export default function ModifyPackage({ setOpen, pkg }) {
             variant="contained"
             size="medium"
             disabled={isDisable()}
+            onClick={handleUpdate}
             sx={{
               backgroundColor: "rgba(83, 82, 237)",
               fontWeight: "bold",

@@ -57,7 +57,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              7
             </Typography>
           </Box>
           <Box
@@ -90,7 +90,7 @@ export default function Statistic() {
                 fontWeight: "bold",
               }}
             >
-              0
+              2
             </Typography>
           </Box>
           <Box

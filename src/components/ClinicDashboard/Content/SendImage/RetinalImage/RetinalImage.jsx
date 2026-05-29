@@ -24,12 +24,15 @@ export default function RetinalImage({ retinalImage }) {
           sx={{
             height: "192px",
             backgroundColor: "#F3F4F6",
+            backgroundImage: `url(http://localhost:5000${retinalImage.imagePath})`,
+            backgroundSize: "cover",
+            backgroundPosition: "center",
             display: "flex",
             justifyContent: "center",
             alignItems: "center",
           }}
         >
-          🖼️
+          {!retinalImage.imagePath && "🖼️"}
         </Box>
         {/* Content */}
         <Box
@@ -63,7 +66,7 @@ export default function RetinalImage({ retinalImage }) {
               mb: 1.5,
             }}
           >
-            Kích thước: {retinalImage.imageSize} MB
+            Kích thước: {retinalImage.imageSize}
           </Typography>
           <Typography
             sx={{

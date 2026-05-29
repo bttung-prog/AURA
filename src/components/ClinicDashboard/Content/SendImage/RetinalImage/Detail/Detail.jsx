@@ -2,9 +2,31 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
-import retinalImage from "../../../../../../assets/background.png";
+import { useState } from "react";
+import axios from "axios";
 
 export default function Detail({ record, setSelectedRecord }) {
+  const [isAnalyzing, setIsAnalyzing] = useState(false);
+
+  const handleAnalyze = async () => {
+    try {
+      setIsAnalyzing(true);
+      const token = localStorage.getItem("token");
+      await axios.post(`http://localhost:5000/api/clinics/images/${record.id}/analyze`, {}, {
+        headers: {
+          Authorization: `Bearer ${token}`
+        }
+      });
+      alert("Phân tích thành công!");
+      record.sent = true; 
+      setSelectedRecord(null);
+    } catch (error) {
+      console.error("Error analyzing image:", error);
+      alert("Lỗi khi phân tích ảnh.");
+    } finally {
+      setIsAnalyzing(false);
+    }
+  };
   return (
     <Box
       sx={{
@@ -72,7 +94,7 @@ export default function Detail({ record, setSelectedRecord }) {
           sx={{
             height: { xs: "128px", sm: "256px" },
             flexShrink: 0,
-            backgroundImage: `url(${retinalImage})`,
+            backgroundImage: `url(http://localhost:5000${record.imagePath})`,
             backgroundSize: "contain",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",
@@ -441,13 +463,14 @@ export default function Detail({ record, setSelectedRecord }) {
         </Box>
         <Button
           variant="contained"
-          disabled={record.sent}
+          disabled={record.sent || isAnalyzing}
           size="medium"
+          onClick={handleAnalyze}
           sx={{
             width: { xs: "100%", sm: "130px" },
             height: { xs: "40px", sm: "auto" },
             fontSize: { xs: "13px", sm: "16px" },
-            backgroundColor: retinalImage.sent ? "#9CA3AF" : "rgb(83, 82, 237)",
+            backgroundColor: record.sent ? "#9CA3AF" : "rgb(83, 82, 237)",
             "&:disabled": {
               backgroundColor: "#9CA3AF",
               color: "white",
@@ -457,7 +480,7 @@ export default function Detail({ record, setSelectedRecord }) {
             },
           }}
         >
-          {record.sent ? "✅ Đã gửi" : "📤 Gửi ảnh"}
+          {isAnalyzing ? "Đang xử lý..." : record.sent ? "✅ Đã gửi" : "📤 Gửi ảnh"}
         </Button>
       </Box>
     </Box>

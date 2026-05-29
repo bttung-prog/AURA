@@ -6,63 +6,41 @@ import Button from "@mui/material/Button";
 import KeyboardArrowDownIcon from "@mui/icons-material/KeyboardArrowDown";
 import KeyboardArrowUpIcon from "@mui/icons-material/KeyboardArrowUp";
 import RetinalImage from "./RetinalImage/RetinalImage";
+import axios from "axios";
 
 export default function SendImage() {
   const [open, setOpen] = useState(false);
   const [status, setStatus] = useState("Tất cả");
+  const [retinalImages, setRetinalImages] = useState([]);
+  const [totalSize, setTotalSize] = useState(0);
 
-  const retinalImages = [
-    {
-      id: 1,
-      patientId: "BN001",
-      patientName: "Nguyễn Văn A",
-      patientAge: 32,
-      patientGender: "Nam",
-      imageSize: "1.61 MB",
-      uploadDate: "26/12/2025",
-      sent: true,
-    },
-    {
-      id: 2,
-      patientId: "BN002",
-      patientName: "Nguyễn Văn B",
-      patientAge: 20,
-      patientGender: "Nữ",
-      imageSize: "2.61 MB",
-      uploadDate: "27/12/2025",
-      sent: false,
-    },
-    {
-      id: 3,
-      patientId: "BN003",
-      patientName: "Nguyễn Văn C",
-      patientAge: 25,
-      patientGender: "Nữ",
-      imageSize: "3.61 MB",
-      uploadDate: "28/12/2025",
-      sent: true,
-    },
-    {
-      id: 4,
-      patientId: "BN004",
-      patientName: "Nguyễn Văn D",
-      patientAge: 30,
-      patientGender: "Nam",
-      imageSize: "4.61 MB",
-      uploadDate: "29/12/2025",
-      sent: false,
-    },
-    {
-      id: 5,
-      patientId: "BN005",
-      patientName: "Nguyễn Văn E",
-      patientAge: 35,
-      patientGender: "Nữ",
-      imageSize: "5.61 MB",
-      uploadDate: "30/12/2025",
-      sent: true,
-    },
-  ];
+  useEffect(() => {
+    const fetchImages = async () => {
+      try {
+        const token = localStorage.getItem("token");
+        const response = await axios.get("http://localhost:5000/api/clinics/images", {
+          headers: {
+            Authorization: `Bearer ${token}`
+          }
+        });
+        setRetinalImages(response.data);
+        const size = response.data.reduce((acc, curr) => acc + (curr.rawSize || 0), 0);
+        setTotalSize(size);
+      } catch (error) {
+        console.error("Error fetching images:", error);
+      }
+    };
+    fetchImages();
+  }, []);
+
+  const formatTotalSize = (bytes) => {
+    if (bytes === 0) return "0 MB";
+    if (bytes >= 1024 * 1024) {
+      return (bytes / (1024 * 1024)).toFixed(2) + " MB";
+    } else {
+      return (bytes / 1024).toFixed(0) + " KB";
+    }
+  };
 
   const filteredImages = retinalImages.filter((image) => {
     if (status === "Tất cả") return true;
@@ -145,7 +123,7 @@ export default function SendImage() {
                 fontWeight: "bold",
               }}
             >
-              0
+              {retinalImages.length}
             </Typography>
           </Box>
           <Box
@@ -213,7 +191,7 @@ export default function SendImage() {
                 fontWeight: "bold",
               }}
             >
-              10MB
+              {formatTotalSize(totalSize)}
             </Typography>
           </Box>
         </Box>

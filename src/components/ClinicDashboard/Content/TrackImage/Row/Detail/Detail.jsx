@@ -2,7 +2,6 @@ import Box from "@mui/material/Box";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
 import TextField from "@mui/material/TextField";
-import retinalImage from "../../../../../../assets/background.png";
 
 export default function Detail({ image, setSelectedImage }) {
   return (
@@ -71,7 +70,7 @@ export default function Detail({ image, setSelectedImage }) {
           sx={{
             height: { xs: "128px", sm: "256px" },
             flexShrink: 0,
-            backgroundImage: `url(${retinalImage})`,
+            backgroundImage: `url(http://localhost:5000${image.imagePath})`,
             backgroundSize: "contain",
             backgroundPosition: "center",
             backgroundRepeat: "no-repeat",

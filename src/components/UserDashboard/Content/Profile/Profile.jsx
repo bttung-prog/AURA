@@ -359,19 +359,6 @@ export default function Profile() {
                   </Typography>
                   <TextField
                     value={user.dateOfBirth}
-                    slotProps={{
-                      input: {
-                        readOnly: true,
-                        endAdornment: (
-                          <CalendarMonthOutlinedIcon
-                            sx={{
-                              color: "#bdbdbd",
-                              cursor: "pointer",
-                            }}
-                          />
-                        ),
-                      },
-                    }}
                     sx={{
                       "& .MuiOutlinedInput-root": {
                         height: "52px",

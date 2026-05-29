@@ -14,11 +14,14 @@ export default function Clinic() {
   useEffect(() => {
     const fetchClinics = async () => {
       try {
-        const response = await axios.get("http://localhost:5000/api/clinics", {
-          headers: {
-            Authorization: `Bearer ${token}`
-          }
-        });
+        const response = await axios.get(
+          "http://localhost:5000/api/users/all-clinics",
+          {
+            headers: {
+              Authorization: `Bearer ${token}`,
+            },
+          },
+        );
         setClinics(response.data);
       } catch (error) {
         console.error("Error fetching clinics:", error);
@@ -65,82 +68,86 @@ export default function Clinic() {
           }}
         >
           {loading ? (
-          <Typography sx={{ color: "gray" }}>Đang tải danh sách phòng khám...</Typography>
-        ) : clinics.length === 0 ? (
-          <Typography sx={{ color: "gray" }}>Không có phòng khám nào.</Typography>
-        ) : (
-          clinics.map((clinic, index) => (
-            <Box
-              key={index}
-              sx={{
-                flex: "0 1 calc(25% - 24px)",
-                minWidth: "250px",
-                display: "flex",
-                flexDirection: "column",
-                border: "0.5px solid #e0e0e0",
-                boxShadow: "0 0 16px rgba(83, 82, 237, 0.15)",
-                borderRadius: "16px",
-                gap: "16px",
-                p: "24px",
-                backgroundColor: "white",
-              }}
-            >
-              <Typography
+            <Typography sx={{ color: "gray" }}>
+              Đang tải danh sách phòng khám...
+            </Typography>
+          ) : clinics.length === 0 ? (
+            <Typography sx={{ color: "gray" }}>
+              Không có phòng khám nào.
+            </Typography>
+          ) : (
+            clinics.map((clinic, index) => (
+              <Box
+                key={index}
                 sx={{
-                  color: "rgb(83, 82, 237)",
-                  fontSize: { xs: "16px", sm: "20px" },
-                  fontWeight: "bold",
+                  flex: "0 1 calc(25% - 24px)",
+                  minWidth: "250px",
+                  display: "flex",
+                  flexDirection: "column",
+                  border: "0.5px solid #e0e0e0",
+                  boxShadow: "0 0 16px rgba(83, 82, 237, 0.15)",
+                  borderRadius: "16px",
+                  gap: "16px",
+                  p: "24px",
+                  backgroundColor: "white",
                 }}
               >
-                {clinic.name}
-              </Typography>
-              <Typography
-                sx={{
-                  color: "black",
-                  fontSize: { xs: "12px", sm: "16px" },
-                  fontWeight: "bold",
-                }}
-              >
-                📍 Địa chỉ:{" "}
-                <span style={{ fontWeight: "normal" }}>{clinic.address}</span>
-              </Typography>
-              <Typography
-                sx={{
-                  color: "black",
-                  fontSize: { xs: "12px", sm: "16px" },
-                  fontWeight: "bold",
-                }}
-              >
-                📞 Số điện thoại:{" "}
-                <span style={{ fontWeight: "normal" }}>{clinic.phone}</span>
-              </Typography>
-              <Typography
-                sx={{
-                  color: "black",
-                  fontSize: { xs: "12px", sm: "16px" },
-                  fontWeight: "bold",
-                }}
-              >
-                🌐 Website:{" "}
-                <span style={{ fontWeight: "normal" }}>{clinic.website}</span>
-              </Typography>
-              <Button
-                variant="contained"
-                sx={{
-                  height: { xs: "40px", sm: "auto" },
-                  fontSize: { xs: "13px", sm: "16px" },
-                  fontWeight: "medium",
-                  backgroundColor: "rgb(83, 82, 237)",
-                  "&:hover": {
-                    backgroundColor: "rgb(72, 52, 212)",
-                  },
-                }}
-              >
-                Đặt lịch khám
-              </Button>
-            </Box>
-          ))
-        )}
+                <Typography
+                  sx={{
+                    color: "rgb(83, 82, 237)",
+                    fontSize: { xs: "16px", sm: "20px" },
+                    fontWeight: "bold",
+                  }}
+                >
+                  {clinic.name}
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "black",
+                    fontSize: { xs: "12px", sm: "16px" },
+                    fontWeight: "bold",
+                  }}
+                >
+                  📍 Địa chỉ:{" "}
+                  <span style={{ fontWeight: "normal" }}>{clinic.address}</span>
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "black",
+                    fontSize: { xs: "12px", sm: "16px" },
+                    fontWeight: "bold",
+                  }}
+                >
+                  📞 Số điện thoại:{" "}
+                  <span style={{ fontWeight: "normal" }}>{clinic.phone}</span>
+                </Typography>
+                <Typography
+                  sx={{
+                    color: "black",
+                    fontSize: { xs: "12px", sm: "16px" },
+                    fontWeight: "bold",
+                  }}
+                >
+                  🌐 Website:{" "}
+                  <span style={{ fontWeight: "normal" }}>{clinic.website}</span>
+                </Typography>
+                <Button
+                  variant="contained"
+                  sx={{
+                    height: { xs: "40px", sm: "auto" },
+                    fontSize: { xs: "13px", sm: "16px" },
+                    fontWeight: "medium",
+                    backgroundColor: "rgb(83, 82, 237)",
+                    "&:hover": {
+                      backgroundColor: "rgb(72, 52, 212)",
+                    },
+                  }}
+                >
+                  Đặt lịch khám
+                </Button>
+              </Box>
+            ))
+          )}
         </Box>
       </Box>
     </>
