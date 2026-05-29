@@ -80,63 +80,7 @@ export default function Detail({ patient, setSelectedPatient }) {
         >
           <Box
             sx={{
-              width: "50%",
-              display: "flex",
-              flexDirection: "column",
-              gap: "8px",
-            }}
-          >
-            <Typography
-              sx={{
-                fontWeight: "bold",
-                fontSize: { xs: "14px", sm: "16px" },
-                color: "black",
-              }}
-            >
-              Mã bệnh nhân
-            </Typography>
-            <TextField
-              value={patient.id}
-              slotProps={{
-                input: {
-                  readOnly: true,
-                },
-              }}
-              sx={{
-                "& .MuiOutlinedInput-root": {
-                  height: "52px",
-                  borderRadius: "12px",
-
-                  "& fieldset": {
-                    border: "2px solid #E0E0E0",
-                    transition: "all 0.3s ease",
-                  },
-
-                  "&:hover fieldset": {
-                    borderColor: "#bdbdbd",
-                  },
-
-                  "&.Mui-focused fieldset": {
-                    borderColor: "blue",
-                  },
-                },
-
-                "& .MuiInputBase-input": {
-                  height: "100%",
-                  boxSizing: "border-box",
-                  color: "black",
-                },
-
-                "& .MuiInputBase-input::placeholder": {
-                  color: "#bdbdbd",
-                  opacity: 1,
-                },
-              }}
-            />
-          </Box>
-          <Box
-            sx={{
-              width: "50%",
+              width: "100%",
               display: "flex",
               flexDirection: "column",
               gap: "8px",
@@ -514,7 +458,7 @@ export default function Detail({ patient, setSelectedPatient }) {
                 Đóng
               </Button>
             </Box>
-            
+
             <Typography
               sx={{
                 fontSize: "16px",
@@ -523,10 +467,13 @@ export default function Detail({ patient, setSelectedPatient }) {
                 mb: 2,
               }}
             >
-              Bạn có chắc chắn muốn xóa thông tin của bệnh nhân này không? Hành động này không thể hoàn tác.
+              Bạn có chắc chắn muốn xóa thông tin của bệnh nhân này không? Hành
+              động này không thể hoàn tác.
             </Typography>
 
-            <Box sx={{ display: "flex", gap: "16px", justifyContent: "flex-end" }}>
+            <Box
+              sx={{ display: "flex", gap: "16px", justifyContent: "flex-end" }}
+            >
               <Button
                 variant="outlined"
                 onClick={() => setOpenConfirm(false)}
@@ -548,7 +495,7 @@ export default function Detail({ patient, setSelectedPatient }) {
                 onClick={() => {
                   // TODO: Thực hiện logic xóa bệnh nhân ở đây
                   setOpenConfirm(false);
-                }} 
+                }}
                 sx={{
                   width: { xs: "50%", sm: "150px" },
                   height: { xs: "40px", sm: "auto" },

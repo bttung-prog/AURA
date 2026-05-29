@@ -177,15 +177,6 @@ export default function PatientManagement() {
           >
             <Typography
               sx={{
-                width: { xs: "50px", md: "100px" },
-                fontSize: { xs: "12px", sm: "14px", md: "16px" },
-                fontWeight: "bold",
-              }}
-            >
-              Mã BN
-            </Typography>
-            <Typography
-              sx={{
                 width: { xs: "100px", md: "150px" },
                 fontSize: { xs: "12px", sm: "14px", md: "16px" },
                 fontWeight: "bold",

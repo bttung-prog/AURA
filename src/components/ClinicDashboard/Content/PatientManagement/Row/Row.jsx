@@ -22,17 +22,6 @@ export default function Row({ patient }) {
       >
         <Typography
           sx={{
-            width: { xs: "50px", md: "100px" },
-            fontSize: { xs: "12px", sm: "14px", md: "16px" },
-            overflow: "hidden",
-            textOverflow: "ellipsis",
-            whiteSpace: "nowrap",
-          }}
-        >
-          {patient.id}
-        </Typography>
-        <Typography
-          sx={{
             width: { xs: "100px", md: "150px" },
             fontSize: { xs: "12px", sm: "14px", md: "16px" },
           }}
